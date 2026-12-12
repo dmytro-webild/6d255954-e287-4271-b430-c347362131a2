@@ -1138,7 +1138,7 @@ export default function ClientPortalPage() {
                     purpose:
                       "Sends instant application confirmations, Stripe payment receipts, onboarding instructions, and weekly check-in reminders.",
                     envVars: ["EMAIL_API_KEY", "ONBOARDING_FROM_ADDRESS", "ADMIN_ALERT_EMAIL"],
-                    status: "Configured (Simulated via useSiteForm)",
+                    status: "Active (Connected to Webild Form Intake & Email Notifications)",
                   },
                   {
                     title: "2. Stripe Payment & Invoicing",

@@ -730,7 +730,7 @@ export default function ApplyPage() {
                 {form.failed && (
                   <div className="flex items-center gap-2 text-xs font-mono text-red-400 bg-red-500/10 p-3 border border-red-500/20">
                     <AlertCircle className="w-4 h-4 shrink-0" />
-                    <span>Submission failed. Please check required fields and retry.</span>
+                    <span>{form.error || "Submission failed. Please check required fields and retry."}</span>
                   </div>
                 )}
 

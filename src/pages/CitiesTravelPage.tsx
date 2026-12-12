@@ -264,7 +264,7 @@ export default function CitiesTravelPage() {
                 {form.failed && (
                   <div className="flex items-center gap-2 text-xs font-mono text-red-400 bg-red-500/10 p-3 rounded-lg border border-red-500/20">
                     <AlertCircle className="w-4 h-4 shrink-0" />
-                    <span>Submission failed. Please check fields and try again.</span>
+                    <span>{form.error || "Submission failed. Please check fields and try again."}</span>
                   </div>
                 )}
 
