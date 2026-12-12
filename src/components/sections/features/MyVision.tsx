@@ -88,8 +88,8 @@ export default function MyVision() {
             <div className="lg:col-span-6 space-y-6">
               <div className="relative kit-card overflow-hidden border border-border/40 aspect-video group">
                 <Media
-                  src="photo://sleek dumbbells arranged on dark rack in minimalist gym"
-                  alt="Minimalist dark gym equipment"
+                  src="https://img.b2bpic.net/free-photo/dumbbell_74190-5775.jpg"
+                  alt="Dumbbell"
                   className="w-full h-full object-cover filter brightness-75 group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#111318] via-transparent to-transparent opacity-80" />
