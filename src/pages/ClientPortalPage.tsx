@@ -146,15 +146,15 @@ export default function ClientPortalPage() {
   return (
     <section className="relative pt-28 pb-20 text-foreground">
       {/* Background Soft Glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#244BE8]/10 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#D6AA58]/10 rounded-full blur-[140px] pointer-events-none -z-10" />
 
       <div className="w-[var(--container)] mx-auto space-y-8">
         {/* Main Glass Section Container */}
         <div className="kit-glass flex flex-col p-6 sm:p-8 lg:p-10 space-y-8">
           {/* Section Header Tag & Title */}
           <div className="space-y-4 border-b border-border/40 pb-6">
-            <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase text-[#244BE8]">
-              <span className="size-2 rounded-full bg-[#244BE8] animate-pulse" />
+            <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase text-[#D6AA58]">
+              <span className="size-2 rounded-full bg-[#D6AA58] animate-pulse" />
               <span>PRIVATE CLIENT AREA & WORKFLOWS</span>
             </div>
             
@@ -174,7 +174,7 @@ export default function ClientPortalPage() {
                 <button
                   onClick={() => setUserRole("client")}
                   className={`btn-secondary text-xs px-3 py-1.5 font-mono ${
-                    userRole === "client" ? "bg-[#244BE8] text-white" : ""
+                    userRole === "client" ? "bg-[#D6AA58] text-white" : ""
                   }`}
                 >
                   Client Dashboard
@@ -182,7 +182,7 @@ export default function ClientPortalPage() {
                 <button
                   onClick={() => setUserRole("coach")}
                   className={`btn-secondary text-xs px-3 py-1.5 font-mono ${
-                    userRole === "coach" ? "bg-[#244BE8] text-white" : ""
+                    userRole === "coach" ? "bg-[#D6AA58] text-white" : ""
                   }`}
                 >
                   Coach Brief & AI Workspace
@@ -211,7 +211,7 @@ export default function ClientPortalPage() {
                   onClick={() => setActiveTab(tab.id as TabType)}
                   className={`px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider flex items-center gap-2 transition-all border ${
                     isActive
-                      ? "bg-[#244BE8] text-white border-[#244BE8]"
+                      ? "bg-[#D6AA58] text-white border-[#D6AA58]"
                       : "kit-card text-muted-foreground hover:text-foreground border-border/40 hover:border-border"
                   }`}
                 >
@@ -234,17 +234,17 @@ export default function ClientPortalPage() {
                     Direct live virtual 45-minute training calls & in-person travel stops.
                   </p>
                 </div>
-                <div className="px-3 py-1.5 kit-card border border-[#244BE8]/40 text-[#244BE8] font-mono text-xs font-bold uppercase tracking-wider self-start sm:self-auto">
+                <div className="px-3 py-1.5 kit-card border border-[#D6AA58]/40 text-[#D6AA58] font-mono text-xs font-bold uppercase tracking-wider self-start sm:self-auto">
                   2 Sessions Remaining This Cycle
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Session 1 Card */}
-                <div className="kit-card border border-[#244BE8]/60 p-6 sm:p-8 space-y-6 flex flex-col justify-between">
+                <div className="kit-card border border-[#D6AA58]/60 p-6 sm:p-8 space-y-6 flex flex-col justify-between">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2 px-2.5 py-1 bg-[#244BE8]/20 text-[#244BE8] font-mono text-xs font-bold uppercase tracking-wider">
+                      <div className="flex items-center gap-2 px-2.5 py-1 bg-[#D6AA58]/20 text-[#D6AA58] font-mono text-xs font-bold uppercase tracking-wider">
                         <Video className="w-3.5 h-3.5" />
                         <span>LIVE VIRTUAL 1:1</span>
                       </div>
@@ -260,18 +260,18 @@ export default function ClientPortalPage() {
                       </h3>
                       <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-muted-foreground">
                         <span className="flex items-center gap-1.5">
-                          <Calendar className="w-4 h-4 text-[#244BE8]" />
+                          <Calendar className="w-4 h-4 text-[#D6AA58]" />
                           <span>Thursday, Oct 17 @ 08:30 AM EST</span>
                         </span>
                         <span className="flex items-center gap-1.5">
-                          <Clock className="w-4 h-4 text-[#244BE8]" />
+                          <Clock className="w-4 h-4 text-[#D6AA58]" />
                           <span>45 Min</span>
                         </span>
                       </div>
                     </div>
 
                     <div className="p-4 bg-background border border-border/40 font-mono text-xs text-muted-foreground space-y-1">
-                      <span className="text-[10px] text-[#244BE8] uppercase font-bold block">
+                      <span className="text-[10px] text-[#D6AA58] uppercase font-bold block">
                         PRE-SESSION READINESS:
                       </span>
                       <p>Have 25lb & 35lb PowerBlocks ready, bench flat, water bottle & resistance band nearby.</p>
@@ -312,18 +312,18 @@ export default function ClientPortalPage() {
                       </h3>
                       <div className="flex flex-wrap items-center gap-4 font-mono text-xs text-muted-foreground">
                         <span className="flex items-center gap-1.5">
-                          <Calendar className="w-4 h-4 text-[#244BE8]" />
+                          <Calendar className="w-4 h-4 text-[#D6AA58]" />
                           <span>Saturday, Oct 19 @ 09:00 AM EST</span>
                         </span>
                         <span className="flex items-center gap-1.5">
-                          <Clock className="w-4 h-4 text-[#244BE8]" />
+                          <Clock className="w-4 h-4 text-[#D6AA58]" />
                           <span>45 Min</span>
                         </span>
                       </div>
                     </div>
 
                     <div className="p-4 bg-background border border-border/40 font-mono text-xs text-muted-foreground space-y-1">
-                      <span className="text-[10px] text-[#244BE8] uppercase font-bold block">
+                      <span className="text-[10px] text-[#D6AA58] uppercase font-bold block">
                         FOCUS BENCHMARKS:
                       </span>
                       <p>Bulgarian split squat load progression + Tempo RDL eccentric control.</p>
@@ -356,7 +356,7 @@ export default function ClientPortalPage() {
                     Tailored to your equipment: Dumbbells, Bench & Band setup.
                   </p>
                 </div>
-                <div className="flex items-center gap-2 font-mono text-xs text-[#244BE8] font-bold uppercase">
+                <div className="flex items-center gap-2 font-mono text-xs text-[#D6AA58] font-bold uppercase">
                   <Sparkles className="w-4 h-4" />
                   <span>Coach Approved</span>
                 </div>
@@ -399,7 +399,7 @@ export default function ClientPortalPage() {
                 ].map((item, idx) => (
                   <div key={idx} className="kit-card border border-border/40 p-6 space-y-4 flex flex-col justify-between">
                     <div className="space-y-3">
-                      <div className="font-mono text-xs uppercase text-[#244BE8] font-bold tracking-wider">
+                      <div className="font-mono text-xs uppercase text-[#D6AA58] font-bold tracking-wider">
                         {item.day}
                       </div>
                       <h3 className="font-heading text-lg font-semibold text-foreground">
@@ -419,7 +419,7 @@ export default function ClientPortalPage() {
                       </div>
                     </div>
 
-                    <div className="pt-3 border-t border-border/30 font-mono text-[11px] text-[#244BE8] font-semibold uppercase">
+                    <div className="pt-3 border-t border-border/30 font-mono text-[11px] text-[#D6AA58] font-semibold uppercase">
                       DAILY TARGET: {item.habits}
                     </div>
                   </div>
@@ -448,7 +448,7 @@ export default function ClientPortalPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <div className="kit-card border border-border/40 p-6 space-y-3">
                   <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider block">Fat Loss / Body Comp</span>
-                  <div className="font-heading text-3xl sm:text-4xl font-semibold text-[#244BE8]">-3.4 LBS</div>
+                  <div className="font-heading text-3xl sm:text-4xl font-semibold text-[#D6AA58]">-3.4 LBS</div>
                   <p className="text-xs text-muted-foreground font-sans">Waist down 0.75 in while preserving lean mass.</p>
                 </div>
 
@@ -460,7 +460,7 @@ export default function ClientPortalPage() {
 
                 <div className="kit-card border border-border/40 p-6 space-y-3">
                   <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider block">Protocol Adherence</span>
-                  <div className="font-heading text-3xl sm:text-4xl font-semibold text-[#244BE8]">96%</div>
+                  <div className="font-heading text-3xl sm:text-4xl font-semibold text-[#D6AA58]">96%</div>
                   <p className="text-xs text-muted-foreground font-sans">11 of 12 workouts completed on schedule.</p>
                 </div>
               </div>
@@ -472,7 +472,7 @@ export default function ClientPortalPage() {
             <div className="max-w-3xl mx-auto kit-card border border-border/40 p-6 sm:p-10 space-y-6">
               <div className="flex items-center justify-between border-b border-border/40 pb-4">
                 <div>
-                  <div className="font-mono text-xs uppercase text-[#244BE8] font-bold tracking-wider">
+                  <div className="font-mono text-xs uppercase text-[#D6AA58] font-bold tracking-wider">
                     WEEKLY PROTOCOL CHECK-IN
                   </div>
                   <h2 className="font-heading text-2xl font-semibold text-foreground tracking-tight mt-1">
@@ -484,7 +484,7 @@ export default function ClientPortalPage() {
 
               {checkinSubmitted ? (
                 <div className="py-8 text-center space-y-4">
-                  <div className="w-14 h-14 bg-[#244BE8]/20 text-[#244BE8] border border-[#244BE8] flex items-center justify-center mx-auto">
+                  <div className="w-14 h-14 bg-[#D6AA58]/20 text-[#D6AA58] border border-[#D6AA58] flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
                   <h3 className="font-heading text-xl font-semibold text-foreground">
@@ -514,7 +514,7 @@ export default function ClientPortalPage() {
                         onChange={(e) =>
                           setCheckinData({ ...checkinData, workoutsCompleted: e.target.value })
                         }
-                        className="w-full px-4 py-3 bg-[#111318] border border-border/60 text-foreground font-mono text-sm focus:border-[#244BE8] focus:outline-none"
+                        className="w-full px-4 py-3 bg-[#111318] border border-border/60 text-foreground font-mono text-sm focus:border-[#D6AA58] focus:outline-none"
                       >
                         <option value="1">1 Workout</option>
                         <option value="2">2 Workouts</option>
@@ -533,7 +533,7 @@ export default function ClientPortalPage() {
                         onChange={(e) =>
                           setCheckinData({ ...checkinData, energyLevel: e.target.value })
                         }
-                        className="w-full px-4 py-3 bg-[#111318] border border-border/60 text-foreground font-mono text-sm focus:border-[#244BE8] focus:outline-none"
+                        className="w-full px-4 py-3 bg-[#111318] border border-border/60 text-foreground font-mono text-sm focus:border-[#D6AA58] focus:outline-none"
                       >
                         <option value="6">6 / 10 — Moderate</option>
                         <option value="7">7 / 10 — Good</option>
@@ -555,7 +555,7 @@ export default function ClientPortalPage() {
                         setCheckinData({ ...checkinData, jointDiscomfort: e.target.value })
                       }
                       rows={2}
-                      className="w-full px-4 py-3 bg-[#111318] border border-border/60 text-foreground font-mono text-sm focus:border-[#244BE8] focus:outline-none"
+                      className="w-full px-4 py-3 bg-[#111318] border border-border/60 text-foreground font-mono text-sm focus:border-[#D6AA58] focus:outline-none"
                     />
                   </div>
 
@@ -570,7 +570,7 @@ export default function ClientPortalPage() {
                         setCheckinData({ ...checkinData, notes: e.target.value })
                       }
                       rows={3}
-                      className="w-full px-4 py-3 bg-[#111318] border border-border/60 text-foreground font-mono text-sm focus:border-[#244BE8] focus:outline-none"
+                      className="w-full px-4 py-3 bg-[#111318] border border-border/60 text-foreground font-mono text-sm focus:border-[#D6AA58] focus:outline-none"
                     />
                   </div>
 
@@ -599,8 +599,8 @@ export default function ClientPortalPage() {
           {/* TAB 5: MY VISION PORTAL — PRIVATE CLIENT EDITION */}
           {activeTab === "vision" && (
             <div className="space-y-8">
-              <div className="kit-card border border-[#244BE8]/60 p-8 text-foreground space-y-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#244BE8]/20 text-[#244BE8] font-mono text-xs uppercase tracking-wider font-semibold">
+              <div className="kit-card border border-[#D6AA58]/60 p-8 text-foreground space-y-4">
+                <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#D6AA58]/20 text-[#D6AA58] font-mono text-xs uppercase tracking-wider font-semibold">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>MY VISION PORTAL — PRIVATE EDITION</span>
                 </div>
@@ -618,11 +618,11 @@ export default function ClientPortalPage() {
                   onClick={() => setVisionPhotoChoice("upload")}
                   className={`p-6 kit-card border text-left transition-all space-y-3 ${
                     visionPhotoChoice === "upload"
-                      ? "border-[#244BE8] bg-[#244BE8]/10 text-foreground"
-                      : "border-border/40 hover:border-[#244BE8]/40"
+                      ? "border-[#D6AA58] bg-[#D6AA58]/10 text-foreground"
+                      : "border-border/40 hover:border-[#D6AA58]/40"
                   }`}
                 >
-                  <Upload className="w-6 h-6 text-[#244BE8]" />
+                  <Upload className="w-6 h-6 text-[#D6AA58]" />
                   <h3 className="font-heading font-semibold text-base">Option A: Use My Photo</h3>
                   <p className="font-sans text-xs text-muted-foreground">
                     Upload a private baseline photo for AI goal visualization overlay.
@@ -636,11 +636,11 @@ export default function ClientPortalPage() {
                   }}
                   className={`p-6 kit-card border text-left transition-all space-y-3 ${
                     visionPhotoChoice === "no-photo"
-                      ? "border-[#244BE8] bg-[#244BE8]/10 text-foreground"
-                      : "border-border/40 hover:border-[#244BE8]/40"
+                      ? "border-[#D6AA58] bg-[#D6AA58]/10 text-foreground"
+                      : "border-border/40 hover:border-[#D6AA58]/40"
                   }`}
                 >
-                  <Sparkles className="w-6 h-6 text-[#244BE8]" />
+                  <Sparkles className="w-6 h-6 text-[#D6AA58]" />
                   <h3 className="font-heading font-semibold text-base">Option B: Create Without Photo</h3>
                   <p className="font-sans text-xs text-muted-foreground">
                     Generate illustrative target milestone graphics based purely on metric targets.
@@ -651,8 +651,8 @@ export default function ClientPortalPage() {
                   onClick={() => setVisionPhotoChoice("skip")}
                   className={`p-6 kit-card border text-left transition-all space-y-3 ${
                     visionPhotoChoice === "skip"
-                      ? "border-[#244BE8] bg-[#244BE8]/10 text-foreground"
-                      : "border-border/40 hover:border-[#244BE8]/40"
+                      ? "border-[#D6AA58] bg-[#D6AA58]/10 text-foreground"
+                      : "border-border/40 hover:border-[#D6AA58]/40"
                   }`}
                 >
                   <Lock className="w-6 h-6 text-muted-foreground" />
@@ -667,7 +667,7 @@ export default function ClientPortalPage() {
               {visionPhotoChoice === "upload" && (
                 <div className="kit-card border border-border/40 p-6 sm:p-8 space-y-6">
                   <div className="flex items-center justify-between border-b border-border/40 pb-4">
-                    <div className="font-mono text-xs uppercase text-[#244BE8] font-bold tracking-wider">
+                    <div className="font-mono text-xs uppercase text-[#D6AA58] font-bold tracking-wider">
                       PRIVATE PHOTO MANAGEMENT & EXPLICIT CONSENT
                     </div>
                     <span className="font-mono text-xs text-emerald-400 font-semibold flex items-center gap-1">
@@ -683,7 +683,7 @@ export default function ClientPortalPage() {
                       id="consent"
                       checked={consentChecked}
                       onChange={(e) => setConsentChecked(e.target.checked)}
-                      className="mt-1 w-4 h-4 accent-[#244BE8] cursor-pointer"
+                      className="mt-1 w-4 h-4 accent-[#D6AA58] cursor-pointer"
                     />
                     <label htmlFor="consent" className="font-sans text-xs text-muted-foreground leading-relaxed cursor-pointer">
                       <span className="font-semibold text-foreground">Explicit Consent Agreement:</span> I consent to uploading my photo strictly to my private client area. I understand my image is processed in an isolated sandbox for illustrative AI goal visualizations, is never stored on public servers, and can be deleted instantly at any time.
@@ -693,8 +693,8 @@ export default function ClientPortalPage() {
                   {consentChecked && (
                     <div className="space-y-6">
                       {!uploadedPhotoUrl ? (
-                        <div className="p-8 sm:p-12 border-2 border-dashed border-[#244BE8]/40 text-center space-y-4 bg-[#244BE8]/5">
-                          <Upload className="w-10 h-10 text-[#244BE8] mx-auto" />
+                        <div className="p-8 sm:p-12 border-2 border-dashed border-[#D6AA58]/40 text-center space-y-4 bg-[#D6AA58]/5">
+                          <Upload className="w-10 h-10 text-[#D6AA58] mx-auto" />
                           <div>
                             <p className="font-heading font-semibold text-foreground text-sm">
                               Select a private baseline photo to upload
@@ -736,9 +736,9 @@ export default function ClientPortalPage() {
 
                           {/* AI Goal Visualization Result / Generator */}
                           <div className="space-y-4">
-                            <div className="kit-card border border-[#244BE8]/40 p-5 space-y-4 bg-[#244BE8]/5">
+                            <div className="kit-card border border-[#D6AA58]/40 p-5 space-y-4 bg-[#D6AA58]/5">
                               <div className="flex items-center justify-between">
-                                <span className="px-2.5 py-0.5 bg-[#244BE8] text-white font-mono text-[10px] font-bold uppercase">
+                                <span className="px-2.5 py-0.5 bg-[#D6AA58] text-white font-mono text-[10px] font-bold uppercase">
                                   Illustrative AI Goal Visualization
                                 </span>
                                 <span className="font-mono text-[10px] text-muted-foreground">Faceless & Private</span>
@@ -785,16 +785,16 @@ export default function ClientPortalPage() {
 
               {/* AI Goal Generated / Text Visual Display */}
               {(aiVisualGenerated || visionPhotoChoice === "no-photo" || visionPhotoChoice === "skip") && (
-                <div className="kit-card border border-[#244BE8]/40 p-6 sm:p-8 space-y-6">
+                <div className="kit-card border border-[#D6AA58]/40 p-6 sm:p-8 space-y-6">
                   <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/40 pb-4">
                     <div className="flex items-center gap-2">
-                      <span className="px-3 py-1 bg-[#244BE8] text-white font-mono text-xs font-bold uppercase">
+                      <span className="px-3 py-1 bg-[#D6AA58] text-white font-mono text-xs font-bold uppercase">
                         My Vision Target Roadmap
                       </span>
                       <span className="font-mono text-xs text-muted-foreground">6-Week Focus Cycle</span>
                     </div>
 
-                    <span className="font-mono text-xs text-[#244BE8] font-semibold flex items-center gap-1">
+                    <span className="font-mono text-xs text-[#D6AA58] font-semibold flex items-center gap-1">
                       <Info className="w-3.5 h-3.5" />
                       <span>Illustrative AI Goal Visualization — Faceless & Private</span>
                     </span>
@@ -802,7 +802,7 @@ export default function ClientPortalPage() {
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div className="kit-card border border-border/40 p-5 space-y-2">
-                      <span className="font-mono text-[10px] uppercase text-[#244BE8] font-bold block">SAMPLE GOAL CARD</span>
+                      <span className="font-mono text-[10px] uppercase text-[#D6AA58] font-bold block">SAMPLE GOAL CARD</span>
                       <h4 className="font-heading text-lg font-semibold text-foreground">
                         "Increase shoulder press to 40lbs while dropping 3lbs body fat"
                       </h4>
@@ -817,8 +817,8 @@ export default function ClientPortalPage() {
                       <p className="font-sans text-xs text-muted-foreground">100% adherence on progressive eccentric load sets.</p>
                     </div>
 
-                    <div className="kit-card border border-[#244BE8]/40 p-5 space-y-2 bg-[#244BE8]/5">
-                      <span className="font-mono text-[10px] uppercase text-[#244BE8] font-bold block">THIS WEEK'S ACTION</span>
+                    <div className="kit-card border border-[#D6AA58]/40 p-5 space-y-2 bg-[#D6AA58]/5">
+                      <span className="font-mono text-[10px] uppercase text-[#D6AA58] font-bold block">THIS WEEK'S ACTION</span>
                       <h4 className="font-heading text-lg font-semibold text-foreground">
                         Execute 3 Coached Sessions + 3.5L Hydration
                       </h4>
@@ -833,9 +833,9 @@ export default function ClientPortalPage() {
           {/* TAB 6: COACH BRIEF & AI WORKFLOWS (FOR TRAINER / ADMIN) */}
           {(activeTab === "coach-brief" || userRole === "coach") && (
             <div className="space-y-8">
-              <div className="kit-card border border-[#244BE8]/40 p-6 sm:p-8 space-y-4">
+              <div className="kit-card border border-[#D6AA58]/40 p-6 sm:p-8 space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#244BE8]/20 text-[#244BE8] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#D6AA58]/20 text-[#D6AA58] font-mono text-xs uppercase tracking-wider font-semibold">
                     <Brain className="w-3.5 h-3.5" />
                     <span>PRIVATE COACH BRIEF WORKFLOW (AI-POWERED)</span>
                   </div>
@@ -854,7 +854,7 @@ export default function ClientPortalPage() {
                 <div className="kit-card border border-border/40 p-6 sm:p-8 space-y-6">
                   <div className="flex items-center justify-between border-b border-border/40 pb-4">
                     <h3 className="font-heading text-xl font-semibold text-foreground flex items-center gap-2">
-                      <UserCheck className="w-5 h-5 text-[#244BE8]" />
+                      <UserCheck className="w-5 h-5 text-[#D6AA58]" />
                       <span>Applicant Intake Brief</span>
                     </h3>
                     <span className="font-mono text-[10px] uppercase px-2 py-0.5 bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20">
@@ -864,44 +864,44 @@ export default function ClientPortalPage() {
 
                   <div className="space-y-4 font-mono text-xs leading-relaxed text-muted-foreground">
                     <div className="p-4 bg-background border border-border/40 space-y-1">
-                      <span className="text-[#244BE8] font-bold uppercase block">Client Profile:</span>
+                      <span className="text-[#D6AA58] font-bold uppercase block">Client Profile:</span>
                       <p className="text-foreground">Marcus Vance (EST Timezone) — Live Virtual 1:1 ($560 / 4 wks)</p>
                     </div>
 
                     <div className="p-4 bg-background border border-border/40 space-y-1">
-                      <span className="text-[#244BE8] font-bold uppercase block">Goals & Equipment:</span>
+                      <span className="text-[#D6AA58] font-bold uppercase block">Goals & Equipment:</span>
                       <p className="text-foreground">
                         Primary: Get Stronger & Leaner | Equipment: PowerBlocks, Bench, Bands.
                       </p>
                     </div>
 
                     <div className="p-4 bg-background border border-border/40 space-y-1">
-                      <span className="text-[#244BE8] font-bold uppercase block">Obstacles / Barriers:</span>
+                      <span className="text-[#D6AA58] font-bold uppercase block">Obstacles / Barriers:</span>
                       <p className="text-foreground">Executive travel schedule; historical right shoulder discomfort.</p>
                     </div>
                   </div>
 
                   {/* AI Follow-up Suggestions */}
-                  <div className="p-5 kit-card border border-[#244BE8]/40 bg-[#244BE8]/5 space-y-3">
-                    <div className="flex items-center gap-2 font-mono text-xs uppercase text-[#244BE8] font-bold">
+                  <div className="p-5 kit-card border border-[#D6AA58]/40 bg-[#D6AA58]/5 space-y-3">
+                    <div className="flex items-center gap-2 font-mono text-xs uppercase text-[#D6AA58] font-bold">
                       <Sparkles className="w-4 h-4" />
                       <span>AI Follow-Up & Protocol Suggestions</span>
                     </div>
                     <ul className="space-y-2 text-xs text-foreground/90 font-mono">
                       <li className="flex items-start gap-2">
-                        <ChevronRight className="w-4 h-4 text-[#244BE8] shrink-0 mt-0.5" />
+                        <ChevronRight className="w-4 h-4 text-[#D6AA58] shrink-0 mt-0.5" />
                         <span>
                           <strong>Split Proposal:</strong> 3-day upper/lower hybrid split adapted for home dumbbells.
                         </span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <ChevronRight className="w-4 h-4 text-[#244BE8] shrink-0 mt-0.5" />
+                        <ChevronRight className="w-4 h-4 text-[#D6AA58] shrink-0 mt-0.5" />
                         <span>
                           <strong>Risk Mitigation:</strong> Substitute flat barbell bench with neutral-grip DB press at 30° incline for shoulder preservation.
                         </span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <ChevronRight className="w-4 h-4 text-[#244BE8] shrink-0 mt-0.5" />
+                        <ChevronRight className="w-4 h-4 text-[#D6AA58] shrink-0 mt-0.5" />
                         <span>
                           <strong>Travel Contingency:</strong> Provide bodyweight & band routine for travel weeks.
                         </span>
@@ -914,10 +914,10 @@ export default function ClientPortalPage() {
                 <div className="kit-card border border-border/40 p-6 sm:p-8 space-y-6">
                   <div className="flex items-center justify-between border-b border-border/40 pb-4">
                     <h3 className="font-heading text-xl font-semibold text-foreground flex items-center gap-2">
-                      <Sliders className="w-5 h-5 text-[#244BE8]" />
+                      <Sliders className="w-5 h-5 text-[#D6AA58]" />
                       <span>Weekly Program Adjustment System</span>
                     </h3>
-                    <span className="font-mono text-[10px] uppercase px-2 py-0.5 bg-[#244BE8]/20 text-[#244BE8] font-bold">
+                    <span className="font-mono text-[10px] uppercase px-2 py-0.5 bg-[#D6AA58]/20 text-[#D6AA58] font-bold">
                       WEEK 3 ANALYSIS
                     </span>
                   </div>
@@ -949,9 +949,9 @@ export default function ClientPortalPage() {
                       </p>
                     </div>
 
-                    <div className="p-4 border border-[#244BE8]/30 bg-[#244BE8]/5 space-y-2">
+                    <div className="p-4 border border-[#D6AA58]/30 bg-[#D6AA58]/5 space-y-2">
                       <div className="flex items-center justify-between font-mono">
-                        <span className="text-xs text-[#244BE8] font-bold">
+                        <span className="text-xs text-[#D6AA58] font-bold">
                           RECOMMENDATION #2: MOBILITY MAINTAIN
                         </span>
                         <span className="text-[10px] text-muted-foreground">Preventative</span>
@@ -978,7 +978,7 @@ export default function ClientPortalPage() {
             <div className="space-y-8">
               <div className="kit-card border border-border/40 p-6 sm:p-8 space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#244BE8]/15 text-[#244BE8] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#D6AA58]/15 text-[#D6AA58] font-mono text-xs uppercase tracking-wider font-semibold">
                     <CreditCard className="w-3.5 h-3.5" />
                     <span>SECURE STRIPE PAYMENT PROCESS</span>
                   </div>
@@ -994,13 +994,13 @@ export default function ClientPortalPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {/* Option A: Live Virtual Package Hosted Checkout */}
-                <div className="kit-card border border-[#244BE8]/60 p-6 sm:p-8 space-y-6 flex flex-col justify-between">
+                <div className="kit-card border border-[#D6AA58]/60 p-6 sm:p-8 space-y-6 flex flex-col justify-between">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
-                      <span className="px-3 py-1 bg-[#244BE8]/20 text-[#244BE8] font-mono text-xs font-bold uppercase">
+                      <span className="px-3 py-1 bg-[#D6AA58]/20 text-[#D6AA58] font-mono text-xs font-bold uppercase">
                         VIRTUAL PACKAGE CHECKOUT
                       </span>
-                      <span className="font-mono text-xl font-bold text-[#244BE8]">$560 USD</span>
+                      <span className="font-mono text-xl font-bold text-[#D6AA58]">$560 USD</span>
                     </div>
 
                     <h3 className="font-heading text-xl font-semibold text-foreground">
@@ -1012,7 +1012,7 @@ export default function ClientPortalPage() {
 
                     <div className="p-4 bg-background border border-border/40 font-mono text-xs text-muted-foreground space-y-2">
                       <div className="flex items-center gap-2 text-foreground font-semibold">
-                        <Lock className="w-3.5 h-3.5 text-[#244BE8]" />
+                        <Lock className="w-3.5 h-3.5 text-[#D6AA58]" />
                         <span>Stripe Checkout Flow:</span>
                       </div>
                       <p>1. Client applies → 2. Availability confirmed → 3. Stripe hosted checkout link sent → 4. Confirmed payment triggers instant onboarding email & scheduling access.</p>
@@ -1071,7 +1071,7 @@ export default function ClientPortalPage() {
                           type="number"
                           value={customInvoiceAmount}
                           onChange={(e) => setCustomInvoiceAmount(e.target.value)}
-                          className="w-full px-4 py-2.5 bg-[#111318] border border-border/60 text-foreground font-mono text-sm focus:border-[#244BE8] focus:outline-none"
+                          className="w-full px-4 py-2.5 bg-[#111318] border border-border/60 text-foreground font-mono text-sm focus:border-[#D6AA58] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -1084,7 +1084,7 @@ export default function ClientPortalPage() {
                         type="text"
                         value={customInvoiceNotes}
                         onChange={(e) => setCustomInvoiceNotes(e.target.value)}
-                        className="w-full px-4 py-2.5 bg-[#111318] border border-border/60 text-foreground font-mono text-xs focus:border-[#244BE8] focus:outline-none"
+                        className="w-full px-4 py-2.5 bg-[#111318] border border-border/60 text-foreground font-mono text-xs focus:border-[#D6AA58] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -1098,7 +1098,7 @@ export default function ClientPortalPage() {
                           )} for $${customInvoiceAmount} generated and sent to client email!`
                         )
                       }
-                      className="btn-secondary w-full py-4 justify-center text-[#244BE8] border-[#244BE8]/40"
+                      className="btn-secondary w-full py-4 justify-center text-[#D6AA58] border-[#D6AA58]/40"
                     >
                       <Receipt className="w-4 h-4" />
                       <span className="btn-label">Generate & Send Custom Stripe Invoice</span>
@@ -1112,9 +1112,9 @@ export default function ClientPortalPage() {
           {/* TAB 8: EXTERNAL CONNECTIONS CHECKLIST (FOR SITE OWNER) */}
           {activeTab === "integrations" && (
             <div className="space-y-8">
-              <div className="kit-card border border-[#244BE8]/40 p-6 sm:p-8 space-y-4">
+              <div className="kit-card border border-[#D6AA58]/40 p-6 sm:p-8 space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#244BE8]/20 text-[#244BE8] font-mono text-xs uppercase tracking-wider font-semibold">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#D6AA58]/20 text-[#D6AA58] font-mono text-xs uppercase tracking-wider font-semibold">
                     <ExternalLink className="w-3.5 h-3.5" />
                     <span>PRODUCTION INTEGRATION CHECKLIST</span>
                   </div>
@@ -1171,12 +1171,12 @@ export default function ClientPortalPage() {
                         <h3 className="font-heading font-semibold text-lg text-foreground">
                           {item.title}
                         </h3>
-                        <span className="font-mono text-[10px] text-[#244BE8] font-bold px-2 py-0.5 bg-[#244BE8]/10 border border-[#244BE8]/30">
+                        <span className="font-mono text-[10px] text-[#D6AA58] font-bold px-2 py-0.5 bg-[#D6AA58]/10 border border-[#D6AA58]/30">
                           {item.status}
                         </span>
                       </div>
 
-                      <div className="font-mono text-xs text-[#244BE8]">
+                      <div className="font-mono text-xs text-[#D6AA58]">
                         Service Provider: {item.provider}
                       </div>
 

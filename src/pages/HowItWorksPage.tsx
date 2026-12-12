@@ -9,7 +9,7 @@ export default function HowItWorksPage() {
       step: "01",
       title: "Submit Application",
       description:
-        "Complete the 2-minute private application detailing your goals, available equipment, schedule, and location.",
+        "Complete the 3-step private application detailing your goals, available equipment, schedule, and location.",
     },
     {
       step: "02",
@@ -32,17 +32,17 @@ export default function HowItWorksPage() {
   ];
 
   return (
-    <div className="pt-24 pb-16 space-y-20">
+    <div className="pt-24 pb-16 space-y-20 bg-[#0D0C0B] text-[#F4EFE6]">
       {/* Page Header */}
       <section className="px-4 sm:px-6 lg:px-8">
         <div className="w-[var(--container)] mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#244BE8]/40 bg-[#244BE8]/10 text-[#244BE8] text-xs font-mono uppercase tracking-widest font-semibold">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#D6AA58]/40 bg-[#D6AA58]/10 text-[#D6AA58] text-xs font-mono uppercase tracking-widest font-bold">
             THE SYSTEM & FLOW
           </div>
-          <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-foreground max-w-4xl">
+          <h1 className="font-[family-name:var(--font-heading)] text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-[#F4EFE6] max-w-4xl">
             How It Works
           </h1>
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl leading-relaxed">
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl leading-relaxed font-sans">
             From initial assessment to continuous workload adjustments. A transparent, high-accountability framework built for physical results.
           </p>
         </div>
@@ -55,13 +55,13 @@ export default function HowItWorksPage() {
       <HowTrainingIsBuilt />
 
       {/* Onboarding Flow Grid */}
-      <section className="px-4 sm:px-6 lg:px-8 py-16 bg-[#14161f] border-t border-border/30">
+      <section className="px-4 sm:px-6 lg:px-8 py-16 bg-[#121110] border-t border-[#F4EFE6]/10">
         <div className="w-[var(--container)] mx-auto space-y-12">
           <div className="max-w-3xl space-y-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#244BE8] font-bold">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#D6AA58] font-bold">
               CLIENT ONBOARDING WORKFLOW
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-foreground">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl sm:text-5xl font-normal text-[#F4EFE6]">
               What Happens After You Apply
             </h2>
           </div>
@@ -70,20 +70,20 @@ export default function HowItWorksPage() {
             {onboardingSteps.map((s) => (
               <div
                 key={s.step}
-                className="p-8 rounded-2xl bg-card border border-border/50 space-y-4 flex flex-col justify-between"
+                className="p-8 rounded-2xl bg-[#161412] border border-[#F4EFE6]/15 space-y-4 flex flex-col justify-between"
               >
                 <div className="space-y-4">
-                  <span className="font-mono text-xs font-bold text-[#244BE8] px-2.5 py-1 rounded bg-[#244BE8]/15 inline-block">
+                  <span className="font-mono text-xs font-bold text-[#D6AA58] px-3 py-1 rounded-full bg-[#D6AA58]/15 inline-block">
                     STEP {s.step}
                   </span>
-                  <h3 className="font-heading text-xl font-bold text-foreground">
+                  <h3 className="font-[family-name:var(--font-heading)] text-2xl font-normal text-[#F4EFE6]">
                     {s.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                     {s.description}
                   </p>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-mono text-[#244BE8] pt-2">
+                <div className="flex items-center gap-2 text-xs font-mono text-[#D6AA58] pt-2">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>Verified Standard</span>
                 </div>
@@ -94,10 +94,10 @@ export default function HowItWorksPage() {
           <div className="pt-8 text-center">
             <Link
               to="/apply"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#244BE8] text-white font-medium text-base hover:bg-[#1f40cd] transition-all shadow-lg shadow-[#244BE8]/30"
+              className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-[#D6AA58] text-[#0D0C0B] font-mono font-extrabold text-xs tracking-widest uppercase hover:bg-[#e2b968] transition-all shadow-lg"
             >
-              <span>Apply for Coaching</span>
-              <ArrowUpRight className="w-5 h-5" />
+              <span>APPLY FOR COACHING</span>
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

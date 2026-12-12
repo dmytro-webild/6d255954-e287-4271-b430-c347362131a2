@@ -1,17 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion, AnimatePresence } from "motion/react";
-import { useKitMotion } from "@/components/kit/kitMotion";
-import {
-  ShieldCheck,
-  EyeOff,
-  Award,
-  Sparkles,
-  Target,
-  CalendarCheck,
-  TrendingUp,
-  CheckCircle2,
-} from "lucide-react";
+import JetexTitle from "@/components/kit/JetexTitle";
+import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
+import { Target, CalendarCheck, CheckCircle2, Award, ShieldCheck, EyeOff, Sparkles } from "lucide-react";
 
 interface GoalData {
   id: string;
@@ -27,18 +19,18 @@ const GOALS: GoalData[] = [
   {
     id: "lose-weight",
     name: "Lose Weight",
-    example: "Feel more comfortable in my clothes",
-    milestone: "Build a consistent training routine over four weeks",
-    thisWeek: "Complete two coached sessions and schedule three walks",
-    focusTag: "CALORIC CONTROL & CONSISTENCY",
-    impactMetric: "-2 to -4 lbs fat loss / month with muscle preservation",
+    example: "Feel more comfortable in my clothes and build sustainable energy.",
+    milestone: "Build a consistent training routine over 4 consecutive weeks.",
+    thisWeek: "Complete two coached sessions and schedule three 30-minute walks.",
+    focusTag: "CONSISTENCY & NUTRITIONAL CONTROL",
+    impactMetric: "Consistency Benchmark: 100% weekly workout completion",
   },
   {
     id: "get-stronger",
     name: "Get Stronger",
     example: "Increase main compound lifts while staying completely injury-free.",
-    milestone: "Add 15% load capacity across primary movements in 6 weeks",
-    thisWeek: "Complete three strength sessions & log top-set weights",
+    milestone: "Add 15% load capacity across primary movements in 6 weeks.",
+    thisWeek: "Complete three strength sessions & log top-set working weights.",
     focusTag: "PROGRESSIVE OVERLOAD",
     impactMetric: "+15% compound lift baseline capacity",
   },
@@ -46,8 +38,8 @@ const GOALS: GoalData[] = [
     id: "get-leaner",
     name: "Get Leaner & More Defined",
     example: "Achieve crisp muscle definition and trim overall body composition.",
-    milestone: "Maintain caloric precision and resistance training for 8 weeks",
-    thisWeek: "Execute three coached workouts and log daily hydration",
+    milestone: "Maintain caloric precision and structured resistance training for 8 weeks.",
+    thisWeek: "Execute three coached workouts and log daily hydration.",
     focusTag: "BODY RECOMPOSITION",
     impactMetric: "Visible abdominal & shoulder definition",
   },
@@ -55,8 +47,8 @@ const GOALS: GoalData[] = [
     id: "build-endurance",
     name: "Build Endurance",
     example: "Sustain high-output work capacity across demanding days and workouts.",
-    milestone: "Expand aerobic threshold and recovery capacity over 4 weeks",
-    thisWeek: "Complete two strength-endurance sessions & two zone-2 cardio walks",
+    milestone: "Expand aerobic threshold and recovery capacity over 4 weeks.",
+    thisWeek: "Complete two strength-endurance sessions & two zone-2 cardio sessions.",
     focusTag: "CARDIOVASCULAR & STAMINA",
     impactMetric: "+25% fatigue resistance threshold",
   },
@@ -64,8 +56,8 @@ const GOALS: GoalData[] = [
     id: "build-muscle",
     name: "Build Muscle",
     example: "Add functional, lean muscular volume to shoulders, chest, and legs.",
-    milestone: "Hit progressive hypertrophy overload benchmarks over 6 weeks",
-    thisWeek: "Execute four targeted workouts with strict eccentric tempo",
+    milestone: "Hit progressive hypertrophy overload benchmarks over 6 weeks.",
+    thisWeek: "Execute four targeted workouts with strict eccentric tempo.",
     focusTag: "HYPERTROPHY & DENSITY",
     impactMetric: "+3 to +5 lbs lean muscular mass",
   },
@@ -73,125 +65,82 @@ const GOALS: GoalData[] = [
 
 export default function MyVision() {
   const reduce = useReducedMotion();
-  const kit = useKitMotion();
   const [activeGoalIndex, setActiveGoalIndex] = useState(0);
 
   const activeGoal = GOALS[activeGoalIndex];
 
-  const philosophyPoints = [
-    {
-      title: "Direct 1:1 Focus",
-      icon: EyeOff,
-      description:
-        "No media noise or fitness influencer theatrics. 100% of my focus goes into your programming, live form checks, and physical transformation.",
-    },
-    {
-      title: "Complete Privacy",
-      icon: ShieldCheck,
-      description:
-        "Designed for high-performing executives, athletes, and individuals who demand private accountability.",
-    },
-    {
-      title: "Coaching By Application",
-      icon: Award,
-      description:
-        "Roster sizes are strictly capped to ensure every client receives direct live 1:1 attention and tailored feedback.",
-    },
-    {
-      title: "Equipment Mastery Everywhere",
-      icon: Sparkles,
-      description:
-        "Whether training with dumbbells at home, a hotel gym while traveling, or a private facility, your protocol delivers results.",
-    },
-  ];
-
-  const titleWords = ["My", "Vision:", "Pure", "Focus.", "Dedicated", "1:1", "Coaching."];
-
   return (
-    <section id="vision" className="relative py-[var(--section-space)] text-foreground">
-      {/* 1. Philosophy & Private Brand Section */}
-      <div className="w-[var(--container)] mx-auto mb-[clamp(2rem,3.5vw,3.5rem)]">
-        <div className="kit-glass flex flex-col p-[1.375rem] lg:p-[clamp(2rem,3vw,3rem)]">
-          <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase text-[#244BE8]">
-            <span className="size-2 rounded-full bg-[#244BE8]" />
-            <span>THE PHILOSOPHY</span>
-          </div>
-
-          <div className="mt-6 flex flex-col gap-6 lg:mt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-            <h2 aria-label="My Vision: Pure Focus. Dedicated 1:1 Coaching." className="min-w-0 text-balance text-[length:var(--text-h2)] leading-[1.05] tracking-[-0.045em] font-[family-name:var(--font-heading)] font-semibold">
-              {titleWords.map((word, i) => (
-                <div key={i} aria-hidden="true" className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom mr-[0.25em] last:mr-0">
-                  <motion.div
-                    initial={reduce ? false : { y: "110%" }}
-                    whileInView={{ y: "0%" }}
-                    viewport={{ once: true }}
-                    transition={{ duration: kit.base, ease: kit.ease, delay: i * 0.04 }}
-                    className="inline-block"
-                  >
-                    {word}
-                  </motion.div>
-                </div>
-              ))}
-            </h2>
-
-            <p className="max-w-[28rem] shrink-0 text-balance text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground">
-              BUILT BY CHOICE was founded on a simple premise: genuine physical transformation doesn’t require a celebrity face, a viral social media account, or dramatic gym videos. It requires intelligent assessment, relentless execution, and high accountability.
+    <section id="vision-section" className="relative py-[var(--section-space)] text-foreground bg-background">
+      <div className="w-[var(--container)] mx-auto space-y-12">
+        {/* Philosophy Intro */}
+        <div className="space-y-8">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div className="space-y-3">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#D6AA58] font-bold flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#D6AA58]" />
+                <span>THE PHILOSOPHY</span>
+              </p>
+              <JetexTitle heavy="My Vision: Pure Focus." serif="Dedicated 1:1 Coaching." />
+            </div>
+            <p className="max-w-md text-sm sm:text-base text-muted-foreground leading-relaxed">
+              BUILT BY CHOICE requires no theatrics. Intelligent assessment, relentless execution, and absolute privacy.
             </p>
           </div>
 
-          <div className="mt-[clamp(2rem,3.5vw,3.5rem)] grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch">
-            <div className="lg:col-span-5 kit-card p-[1.75rem] flex flex-col justify-between border border-[#244BE8]/40 bg-[#244BE8]/5 space-y-4">
-              <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-[#244BE8] font-semibold">
-                CORE PRINCIPLE
-              </span>
-              <p className="text-[length:var(--text-body-lg)] font-[family-name:var(--font-heading)] font-medium leading-snug text-foreground">
-                "We do not train for the crowd. We train for who we are becoming when nobody is watching."
-              </p>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-[var(--gap)] pt-2">
+            <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.1} className="rounded-[var(--radius-card)]">
+              <div className="p-6 kit-card border border-border space-y-3 h-full">
+                <div className="flex items-center gap-2 text-[#D6AA58] font-mono text-xs uppercase font-bold">
+                  <EyeOff className="w-4 h-4" />
+                  <span>Direct 1:1 Focus</span>
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  No influencer theatrics. 100% focus on your programming and live form checks.
+                </p>
+              </div>
+            </ColorBlockReveal>
 
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3 lg:gap-4">
-              {philosophyPoints.map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <div
-                    key={idx}
-                    className="kit-card p-5 space-y-2 border border-border/40 hover:border-[#244BE8]/40 transition-colors"
-                  >
-                    <div className="flex items-center gap-2">
-                      <Icon className="w-4 h-4 text-[#244BE8] shrink-0" />
-                      <h3 className="font-[family-name:var(--font-heading)] font-semibold text-sm text-foreground">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
+            <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.2} className="rounded-[var(--radius-card)]">
+              <div className="p-6 kit-card border border-border space-y-3 h-full">
+                <div className="flex items-center gap-2 text-[#D6AA58] font-mono text-xs uppercase font-bold">
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>Complete Privacy</span>
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  Designed for high-performing executives and athletes who demand private accountability.
+                </p>
+              </div>
+            </ColorBlockReveal>
+
+            <ColorBlockReveal flow direction="right" colorClassName="bg-current" delay={0.3} className="rounded-[var(--radius-card)]">
+              <div className="p-6 kit-card border border-border space-y-3 h-full">
+                <div className="flex items-center gap-2 text-[#D6AA58] font-mono text-xs uppercase font-bold">
+                  <Award className="w-4 h-4" />
+                  <span>Capped Client Roster</span>
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  Roster strictly limited to ensure every client receives direct live attention.
+                </p>
+              </div>
+            </ColorBlockReveal>
           </div>
         </div>
-      </div>
 
-      {/* 2. Full-Width Cobalt Section: My Vision Goal Simulator */}
-      <div className="w-full bg-[#244BE8] text-white py-[clamp(3rem,4vw,4.5rem)] px-4 sm:px-6 lg:px-8 relative shadow-2xl isolate">
-        <div className="w-[var(--container)] mx-auto space-y-10 relative z-10">
+        {/* Goal Roadmap Simulator Box */}
+        <div className="kit-card p-6 sm:p-10 border border-[#D6AA58]/30 space-y-8 bg-card">
           {/* Header */}
-          <div className="text-center max-w-3xl mx-auto space-y-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-white font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] font-semibold backdrop-blur-sm">
+          <div className="text-center max-w-2xl mx-auto space-y-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#D6AA58]/15 border border-[#D6AA58]/30 text-[#D6AA58] font-mono text-xs uppercase tracking-widest font-semibold">
               <Sparkles className="w-3.5 h-3.5" />
               <span>INTERACTIVE GOAL ROADMAP</span>
             </div>
-            <h2 className="font-[family-name:var(--font-heading)] text-[length:var(--text-h2)] font-semibold tracking-[-0.045em] text-white leading-[1.05]">
-              See your goal. Know what to do this week.
-            </h2>
-            <p className="text-white/80 text-[length:var(--text-body)] max-w-xl mx-auto leading-relaxed">
-              Select your physical focus below to preview a sample target, 4-6 week milestone, and immediate weekly action plan.
+            <JetexTitle heavy="See your goal." serif="Know what to do this week." align="center" />
+            <p className="text-sm sm:text-base text-muted-foreground">
+              Select your target focus below to view a 3-part sample blueprint.
             </p>
           </div>
 
-          {/* Goal Selectors (Tabs) */}
+          {/* Goal Selectors (Tabs with Gold Active State) */}
           <div
             role="tablist"
             aria-label="Target training goals"
@@ -202,23 +151,13 @@ export default function MyVision() {
               return (
                 <button
                   key={goal.id}
-                  id={`tab-${goal.id}`}
                   role="tab"
                   aria-selected={isSelected}
-                  aria-controls={`panel-${goal.id}`}
-                  tabIndex={0}
                   onClick={() => setActiveGoalIndex(idx)}
-                  onKeyDown={(e) => {
-                    if (e.key === "ArrowRight") {
-                      setActiveGoalIndex((idx + 1) % GOALS.length);
-                    } else if (e.key === "ArrowLeft") {
-                      setActiveGoalIndex((idx - 1 + GOALS.length) % GOALS.length);
-                    }
-                  }}
-                  className={`px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-full font-mono text-[11px] sm:text-xs uppercase tracking-[var(--label-tracking)] font-semibold transition-all duration-300 min-h-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                  className={`px-4 sm:px-5 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider font-extrabold transition-all duration-200 min-h-[44px] cursor-pointer ${
                     isSelected
-                      ? "bg-[#F6F3EC] text-[#244BE8] shadow-lg scale-105"
-                      : "bg-white/10 text-white hover:bg-white/20 border border-white/20"
+                      ? "bg-[#D6AA58] text-[#0D0C0B] shadow-lg scale-105"
+                      : "bg-background text-foreground/80 hover:text-[#D6AA58] border border-border hover:border-[#D6AA58]/50"
                   }`}
                 >
                   {goal.name}
@@ -227,104 +166,76 @@ export default function MyVision() {
             })}
           </div>
 
-          {/* Dimensional Goal Card */}
-          <div className="max-w-3xl mx-auto perspective-1000">
+          {/* 3-Part Goal Card */}
+          <div className="max-w-3xl mx-auto">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeGoal.id}
-                id={`panel-${activeGoal.id}`}
-                role="tabpanel"
-                aria-labelledby={`tab-${activeGoal.id}`}
-                initial={
-                  reduce
-                    ? { opacity: 0 }
-                    : { opacity: 0, rotateX: 8, scale: 0.98, y: 16 }
-                }
-                animate={
-                  reduce
-                    ? { opacity: 1 }
-                    : { opacity: 1, rotateX: 0, scale: 1, y: 0 }
-                }
-                exit={
-                  reduce
-                    ? { opacity: 0 }
-                    : { opacity: 0, rotateX: -8, scale: 0.98, y: -16 }
-                }
-                transition={{ duration: reduce ? 0.2 : 0.35, ease: "easeOut" }}
-                className="kit-card bg-[#111318] border border-white/20 p-6 sm:p-8 lg:p-10 text-foreground relative overflow-hidden space-y-6"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -12 }}
+                transition={{ duration: reduce ? 0.1 : 0.25 }}
+                className="kit-card bg-background border border-[#D6AA58]/40 p-6 sm:p-8 space-y-6"
               >
-                {/* Top Accent Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/40 pb-5">
-                  <div className="flex items-center gap-3">
-                    <span className="px-3 py-1 bg-[#244BE8]/20 border border-[#244BE8]/40 font-mono text-[11px] uppercase tracking-widest text-[#244BE8] font-bold">
-                      Sample goal card
+                {/* 1. Goal Objective */}
+                <div className="space-y-2 border-b border-border pb-4">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs uppercase tracking-widest text-[#D6AA58] font-bold">
+                      1. THE GOAL
                     </span>
-                    <span className="text-xs font-mono text-muted-foreground hidden sm:inline-block">
+                    <span className="font-mono text-xs text-muted-foreground">
                       {activeGoal.focusTag}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs font-mono text-[#244BE8] font-medium">
-                    <TrendingUp className="w-4 h-4" />
-                    <span>{activeGoal.impactMetric}</span>
-                  </div>
+                  <h3 className="font-[family-name:var(--font-accent)] font-normal italic text-xl sm:text-2xl text-foreground">
+                    "{activeGoal.example}"
+                  </h3>
                 </div>
 
-                {/* Main Content Grid */}
-                <div className="space-y-6">
-                  {/* Goal Header */}
-                  <div className="space-y-2">
-                    <span className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-                      GOAL OBJECTIVE
-                    </span>
-                    <h3 className="font-[family-name:var(--font-heading)] text-xl sm:text-2xl font-semibold text-foreground leading-snug">
-                      "{activeGoal.example}"
-                    </h3>
+                {/* 2 & 3: Milestone & This Week */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {/* 2. Milestone */}
+                  <div className="p-4 rounded-[var(--radius-card)] border border-border bg-card space-y-2">
+                    <div className="flex items-center gap-2 text-[#D6AA58] font-mono text-xs uppercase font-bold">
+                      <Target className="w-4 h-4 shrink-0" />
+                      <span>2. THE MILESTONE</span>
+                    </div>
+                    <p className="text-xs sm:text-sm text-foreground leading-relaxed">
+                      {activeGoal.milestone}
+                    </p>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
-                    {/* Milestone */}
-                    <div className="p-5 kit-card border border-border/50 space-y-2">
-                      <div className="flex items-center gap-2 text-[#244BE8] text-xs font-mono uppercase font-bold">
-                        <Target className="w-4 h-4" />
-                        <span>4-6 WEEK MILESTONE</span>
-                      </div>
-                      <p className="text-sm font-medium text-foreground leading-relaxed">
-                        {activeGoal.milestone}
-                      </p>
+                  {/* 3. This Week's Action */}
+                  <div className="p-4 rounded-[var(--radius-card)] border border-[#D6AA58]/30 bg-[#D6AA58]/10 space-y-2">
+                    <div className="flex items-center gap-2 text-[#D6AA58] font-mono text-xs uppercase font-bold">
+                      <CalendarCheck className="w-4 h-4 shrink-0" />
+                      <span>3. THIS WEEK’S ACTION</span>
                     </div>
-
-                    {/* Weekly Action */}
-                    <div className="p-5 kit-card bg-[#244BE8]/10 border border-[#244BE8]/30 space-y-2">
-                      <div className="flex items-center gap-2 text-[#244BE8] text-xs font-mono uppercase font-bold">
-                        <CalendarCheck className="w-4 h-4" />
-                        <span>THIS WEEK'S ACTION</span>
-                      </div>
-                      <p className="text-sm font-medium text-foreground leading-relaxed">
-                        {activeGoal.thisWeek}
-                      </p>
-                    </div>
+                    <p className="text-xs sm:text-sm text-foreground leading-relaxed">
+                      {activeGoal.thisWeek}
+                    </p>
                   </div>
                 </div>
 
                 {/* Footer CTA */}
-                <div className="pt-4 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="flex items-center gap-2 text-xs font-mono text-muted-foreground">
-                    <CheckCircle2 className="w-4 h-4 text-[#244BE8]" />
-                    <span>Intake customized to your gear & schedule</span>
+                <div className="pt-4 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="flex items-center gap-2 font-mono text-xs text-muted-foreground">
+                    <CheckCircle2 className="w-4 h-4 text-[#D6AA58]" />
+                    <span>{activeGoal.impactMetric}</span>
                   </div>
 
                   <Link
                     to={`/apply?goal=${encodeURIComponent(activeGoal.name)}`}
-                    className="btn-primary group w-full sm:w-auto justify-between px-6 py-3.5"
+                    className="btn-primary w-full sm:w-auto min-w-[14rem] inline-flex items-center justify-between"
                   >
-                    <span className="btn-label">Start With This Goal</span>
+                    <span>START WITH THIS GOAL</span>
                     <svg
                       aria-hidden="true"
                       viewBox="0 0 12 12"
                       fill="none"
-                      className="size-3 shrink-0 transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-[2px] group-hover:translate-x-[2px]"
+                      className="size-3 shrink-0 ml-2"
                     >
-                      <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" strokeWidth="1.2" />
+                      <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" strokeWidth="1.5" />
                     </svg>
                   </Link>
                 </div>
