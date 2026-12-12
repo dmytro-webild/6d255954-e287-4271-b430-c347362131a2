@@ -146,6 +146,11 @@ export default function Layout() {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/#reviews" className="hover:text-[#F6F3EC] transition-colors">
+                    Client Reviews
+                  </Link>
+                </li>
+                <li>
                   <Link to="/training" className="hover:text-[#F6F3EC] transition-colors">
                     Training Packages ($560 / $125 / $750)
                   </Link>
