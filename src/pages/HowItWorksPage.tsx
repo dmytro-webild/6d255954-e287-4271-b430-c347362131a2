@@ -1,4 +1,5 @@
 import HowTrainingIsBuilt from "@/components/sections/features/HowTrainingIsBuilt";
+import MyVision from "@/components/sections/features/MyVision";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 
@@ -46,6 +47,9 @@ export default function HowItWorksPage() {
           </p>
         </div>
       </section>
+
+      {/* Interactive My Vision Section */}
+      <MyVision />
 
       {/* 4 Pillars & Dumbbell Case Study Section */}
       <HowTrainingIsBuilt />
