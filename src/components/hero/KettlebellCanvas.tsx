@@ -108,8 +108,8 @@ export default function KettlebellCanvas() {
         <div className="relative flex items-center justify-center w-64 h-64 md:w-80 md:h-80">
           <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#244BE8]/30 via-transparent to-transparent blur-2xl animate-pulse" />
           <img
-            src="photo://black cast iron kettlebell on dark background"
-            alt="Cast iron 24kg kettlebell"
+            src="https://img.b2bpic.net/free-photo/kettlebell-gym-equipment-still-life_23-2151739276.jpg"
+            alt="Kettlebell gym equipment still life"
             className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(36,75,232,0.3)] transition-transform duration-700 hover:scale-105"
           />
         </div>
