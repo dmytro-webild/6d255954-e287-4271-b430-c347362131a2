@@ -28,7 +28,7 @@ export default function ContactPage() {
                 Message Received
               </h2>
               <p className="text-sm text-muted-foreground">
-                Thank you for reaching out. Confidential response will be dispatched within 24 hours.
+                Thank you for reaching out. Your message will be reviewed promptly.
               </p>
             </div>
           ) : (
@@ -95,9 +95,9 @@ export default function ContactPage() {
           <div className="mt-8 pt-6 border-t border-border/40 flex items-center justify-between text-xs font-mono text-muted-foreground">
             <span className="flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-[#244BE8]" />
-              Strict Discretion Assured
+              Privacy Assured
             </span>
-            <span>Response within 24h</span>
+            <span>Prompt Review</span>
           </div>
         </div>
       </div>

@@ -38,14 +38,14 @@ export default function ApplyPage() {
     "Get Leaner & More Defined",
     "Get Stronger",
     "Build Muscle",
-    "Improve Endurance",
+    "Build Endurance",
     "Improve Athletic Performance",
     "Build Consistency",
     "Something Else",
   ];
 
   const [selectedGoals, setSelectedGoals] = useState<string[]>(() => {
-    if (initialGoalParam && availableGoalOptions.includes(initialGoalParam)) {
+    if (initialGoalParam) {
       return [initialGoalParam];
     }
     return ["Lose Weight"];
@@ -82,9 +82,8 @@ export default function ApplyPage() {
 
     const goal = searchParams.get("goal");
     if (goal) {
-      setSelectedGoals((prev) => (prev.includes(goal) ? prev : [...prev, goal]));
+      setSelectedGoals([goal]);
       setPrimaryGoal(goal);
-      setStep(2); // Jump directly to step 2 if goal was specified from My Vision
     }
   }, [searchParams]);
 
@@ -97,7 +96,7 @@ export default function ApplyPage() {
       icon: Video,
       summary:
         "Eight live 45-minute sessions, workouts built around the client’s equipment and goals, and a weekly check-in.",
-      badge: "MOST POPULAR",
+      badge: "VIRTUAL COACHING",
     },
     {
       id: "in-person",
@@ -628,7 +627,7 @@ export default function ApplyPage() {
                     <span>STEP 3: CONTACT INFORMATION</span>
                   </span>
                   <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">
-                    Strictly Discretionary
+                    Complete Privacy
                   </span>
                 </div>
 

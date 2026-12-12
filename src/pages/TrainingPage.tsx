@@ -15,7 +15,7 @@ export default function TrainingPage() {
             Private 1:1 Training Models
           </h1>
           <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-            Custom physical programming engineered around your available equipment, schedule, and physical target. Faceless, direct, and zero-fluff.
+            Custom physical programming engineered around your available equipment, schedule, and physical target. Direct, focused, and personalized.
           </p>
         </div>
       </section>

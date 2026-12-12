@@ -19,7 +19,7 @@ export default function HowTrainingIsBuilt() {
       title: "Program",
       icon: Calendar,
       description:
-        "Customized, zero-fluff training protocols built specifically for your available days, equipment, and targeted outcomes.",
+        "Customized training protocols built specifically for your available days, equipment, and targeted outcomes.",
     },
     {
       num: "03",

@@ -11,7 +11,6 @@ export default function Layout() {
     { label: "Training", href: "/training" },
     { label: "How It Works", href: "/how-it-works" },
     { label: "Cities & Travel", href: "/cities-and-travel" },
-    { label: "Client Portal", href: "/client-portal" },
   ];
 
   return (
@@ -20,7 +19,7 @@ export default function Layout() {
       <div className="kit-pattern" aria-hidden="true" />
 
       {/* Top Navbar */}
-      <header data-webild-section="Header" className="fixed top-0 left-0 right-0 z-50 bg-[#111318]/90 backdrop-blur-md border-b border-border/40">
+      <header data-webild-section="Header" className="fixed top-0 left-0 right-0 z-50 bg-[#111318]/95 backdrop-blur-md border-b border-white/10">
         <div className="w-[var(--container)] mx-auto h-20 flex items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* Logo / Brand */}
           <Link to="/" className="flex items-center gap-3 group">
@@ -28,7 +27,7 @@ export default function Layout() {
               C
             </div>
             <div className="flex flex-col">
-              <span className="font-heading font-extrabold text-base sm:text-lg tracking-wider text-foreground uppercase">
+              <span className="font-heading font-extrabold text-base sm:text-lg tracking-wider text-[#F6F3EC] uppercase">
                 BUILT BY CHOICE
               </span>
               <span className="text-[10px] font-mono text-[#244BE8] tracking-widest uppercase font-semibold">
@@ -48,7 +47,7 @@ export default function Layout() {
                   className={`text-sm font-medium transition-colors ${
                     isActive
                       ? "text-[#244BE8] font-bold"
-                      : "text-muted-foreground hover:text-foreground"
+                      : "text-[#F6F3EC]/80 hover:text-[#F6F3EC]"
                   }`}
                 >
                   {link.label}
@@ -63,7 +62,7 @@ export default function Layout() {
               to="/apply"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#244BE8] text-white text-xs font-mono font-bold tracking-wider uppercase hover:bg-[#1f40cd] transition-all shadow-md shadow-[#244BE8]/30"
             >
-              <span>Apply</span>
+              <span>Apply for Coaching</span>
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </div>
@@ -72,7 +71,7 @@ export default function Layout() {
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle menu"
-            className="md:hidden p-2 rounded-lg bg-card border border-border text-foreground hover:text-[#244BE8]"
+            className="md:hidden p-2 rounded-lg bg-card border border-border text-[#F6F3EC] hover:text-[#244BE8]"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -87,7 +86,7 @@ export default function Layout() {
                   key={link.href}
                   to={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-base font-medium text-foreground hover:text-[#244BE8] py-2 border-b border-border/20"
+                  className="text-base font-medium text-[#F6F3EC] hover:text-[#244BE8] py-2 border-b border-border/20"
                 >
                   {link.label}
                 </Link>
@@ -122,16 +121,16 @@ export default function Layout() {
                 <div className="w-8 h-8 rounded-lg bg-[#244BE8] text-white flex items-center justify-center font-heading font-extrabold text-base">
                   C
                 </div>
-                <span className="font-heading font-extrabold text-lg tracking-wider text-foreground uppercase">
+                <span className="font-heading font-extrabold text-lg tracking-wider text-[#F6F3EC] uppercase">
                   BUILT BY CHOICE
                 </span>
               </div>
               <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm">
-                Private 1:1 personal training by application. Live virtual coaching, traveling in-person training, and dedicated travel bookings. Faceless, direct, and zero performative fluff.
+                Private 1:1 personal training by application. Live virtual coaching, traveling in-person training, and dedicated travel bookings.
               </p>
               <div className="inline-flex items-center gap-2 text-xs font-mono text-[#244BE8]">
                 <ShieldCheck className="w-4 h-4" />
-                <span>Strict Discretion Protocol</span>
+                <span>Private 1:1 Coaching</span>
               </div>
             </div>
 
@@ -142,33 +141,28 @@ export default function Layout() {
               </span>
               <ul className="space-y-2 text-xs sm:text-sm text-muted-foreground">
                 <li>
-                  <Link to="/" className="hover:text-foreground transition-colors">
+                  <Link to="/" className="hover:text-[#F6F3EC] transition-colors">
                     Home
                   </Link>
                 </li>
                 <li>
-                  <Link to="/training" className="hover:text-foreground transition-colors">
+                  <Link to="/training" className="hover:text-[#F6F3EC] transition-colors">
                     Training Packages ($560 / $125 / $750)
                   </Link>
                 </li>
                 <li>
-                  <Link to="/how-it-works" className="hover:text-foreground transition-colors">
+                  <Link to="/how-it-works" className="hover:text-[#F6F3EC] transition-colors">
                     How It Works (Assess, Program, Coach, Adjust)
                   </Link>
                 </li>
                 <li>
-                  <Link to="/cities-and-travel" className="hover:text-foreground transition-colors">
+                  <Link to="/cities-and-travel" className="hover:text-[#F6F3EC] transition-colors">
                     Cities & Travel Bookings
                   </Link>
                 </li>
                 <li>
-                  <Link to="/apply" className="hover:text-foreground transition-colors">
+                  <Link to="/apply" className="hover:text-[#F6F3EC] transition-colors">
                     Apply for Coaching
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/client-portal" className="hover:text-foreground transition-colors">
-                    Private Client Portal & AI Workflows
                   </Link>
                 </li>
               </ul>

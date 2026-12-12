@@ -80,16 +80,16 @@ export default function MyVision() {
 
   const philosophyPoints = [
     {
-      title: "Faceless & Unfiltered",
+      title: "Direct 1:1 Focus",
       icon: EyeOff,
       description:
-        "No social media performative fluff, no fitness influencer theatrics. 100% of my focus goes into your programming and physical transformation.",
+        "No media noise or fitness influencer theatrics. 100% of my focus goes into your programming, live form checks, and physical transformation.",
     },
     {
-      title: "Absolute Discretion",
+      title: "Complete Privacy",
       icon: ShieldCheck,
       description:
-        "Designed for high-performing executives, athletes, and individuals who demand private, quiet accountability.",
+        "Designed for high-performing executives, athletes, and individuals who demand private accountability.",
     },
     {
       title: "Coaching By Application",
@@ -105,11 +105,11 @@ export default function MyVision() {
     },
   ];
 
-  const titleWords = ["My", "Vision:", "Pure", "Focus.", "Zero", "Performative", "Fluff."];
+  const titleWords = ["My", "Vision:", "Pure", "Focus.", "Dedicated", "1:1", "Coaching."];
 
   return (
     <section id="vision" className="relative py-[var(--section-space)] text-foreground">
-      {/* 1. Philosophy & Faceless Brand Section */}
+      {/* 1. Philosophy & Private Brand Section */}
       <div className="w-[var(--container)] mx-auto mb-[clamp(2rem,3.5vw,3.5rem)]">
         <div className="kit-glass flex flex-col p-[1.375rem] lg:p-[clamp(2rem,3vw,3rem)]">
           <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase text-[#244BE8]">
@@ -118,7 +118,7 @@ export default function MyVision() {
           </div>
 
           <div className="mt-6 flex flex-col gap-6 lg:mt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-            <h2 aria-label="My Vision: Pure Focus. Zero Performative Fluff." className="min-w-0 text-balance text-[length:var(--text-h2)] leading-[1.05] tracking-[-0.045em] font-[family-name:var(--font-heading)] font-semibold">
+            <h2 aria-label="My Vision: Pure Focus. Dedicated 1:1 Coaching." className="min-w-0 text-balance text-[length:var(--text-h2)] leading-[1.05] tracking-[-0.045em] font-[family-name:var(--font-heading)] font-semibold">
               {titleWords.map((word, i) => (
                 <div key={i} aria-hidden="true" className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom mr-[0.25em] last:mr-0">
                   <motion.div

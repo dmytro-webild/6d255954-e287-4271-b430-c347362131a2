@@ -27,10 +27,10 @@ export default function PrivacyPage() {
           </p>
 
           <h2 className="font-heading text-xl font-bold text-foreground">
-            2. Confidentiality & Public Exposure
+            2. Confidentiality & Privacy
           </h2>
           <p>
-            We adhere to a faceless, private operating protocol. No client photos, videos, physical outcomes, or training logs are ever published online or shared with third parties without express written authorization.
+            We adhere to a private operating protocol. No client photos, videos, physical outcomes, or training logs are ever published online or shared with third parties without express written authorization.
           </p>
 
           <h2 className="font-heading text-xl font-bold text-foreground">
