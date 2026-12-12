@@ -11,6 +11,7 @@ export default function Layout() {
     { label: "Training", href: "/training" },
     { label: "How It Works", href: "/how-it-works" },
     { label: "Cities & Travel", href: "/cities-and-travel" },
+    { label: "Client Portal", href: "/client-portal" },
   ];
 
   return (
@@ -163,6 +164,11 @@ export default function Layout() {
                 <li>
                   <Link to="/apply" className="hover:text-foreground transition-colors">
                     Apply for Coaching
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/client-portal" className="hover:text-foreground transition-colors">
+                    Private Client Portal & AI Workflows
                   </Link>
                 </li>
               </ul>
