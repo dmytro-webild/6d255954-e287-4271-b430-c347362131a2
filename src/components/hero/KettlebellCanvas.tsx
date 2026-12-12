@@ -159,8 +159,8 @@ function StaticKettlebellFallback() {
       <div className="relative flex flex-col items-center justify-center w-64 h-64 sm:w-80 sm:h-80 lg:w-[390px] lg:h-[390px] z-10">
         <div className="relative w-full h-full flex items-center justify-center">
           <img
-            src="photo://isolated black cast iron kettlebell on transparent background"
-            alt="Isolated black cast-iron kettlebell"
+            src="https://img.b2bpic.net/free-photo/kettlebell-gym-equipment-still-life_23-2151739276.jpg"
+            alt="isolated black cast iron kettlebell on transparent background"
             className="w-full h-full object-contain filter drop-shadow-[0_0_35px_rgba(36,75,232,0.55)] drop-shadow-[0_25px_45px_rgba(0,0,0,0.85)] transition-transform duration-700 hover:scale-[1.02]"
           />
         </div>
