@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import KettlebellCanvas from "@/components/hero/KettlebellCanvas";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import AuroraBackground from "@/components/backgrounds/AuroraBackground";
 
 const RollButtonLink = ({ text, to }: { text: string; to: string }) => {
   const reduce = useReducedMotion();
@@ -66,8 +67,8 @@ export default function HeroCinematic() {
 
   return (
     <section aria-label="Hero Section" className="relative overflow-x-clip text-foreground pt-28 pb-16 lg:pt-36 lg:pb-24">
-      {/* Soft Glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#244BE8]/15 rounded-full blur-[140px] pointer-events-none -z-10" />
+      {/* Soft Drifting Aurora in Brand Colour */}
+      <AuroraBackground animated soft className="absolute inset-0 -z-10" />
 
       {/* Oversized CHOICE Backdrop */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden -z-10">
