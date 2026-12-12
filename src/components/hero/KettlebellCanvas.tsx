@@ -327,8 +327,8 @@ function StaticKettlebellFallback() {
       <div className="relative flex flex-col items-center justify-center w-72 h-72 sm:w-96 sm:h-96 lg:w-[450px] lg:h-[450px] z-10">
         <div className="relative w-full h-full flex items-center justify-center">
           <img
-            src="photo://single isolated black cast iron kettlebell transparent background"
-            alt="Single isolated black cast-iron kettlebell with subtle cobalt edge lighting"
+            src="https://img.b2bpic.net/free-photo/fitness-gym-equipment-with-christmas-theme-decorations_23-2149564359.jpg"
+            alt="Fitness and gym equipment with christmas theme and decorations"
             className="w-full h-full object-contain filter drop-shadow-[0_0_35px_rgba(36,75,232,0.55)] drop-shadow-[0_25px_45px_rgba(0,0,0,0.85)] transition-transform duration-700 hover:scale-[1.02] hidden"
           />
           <IsolatedKettlebellArtwork className="w-full h-full object-contain filter drop-shadow-[0_0_35px_rgba(36,75,232,0.55)] drop-shadow-[0_25px_45px_rgba(0,0,0,0.85)] transition-transform duration-700 hover:scale-[1.02]" />
