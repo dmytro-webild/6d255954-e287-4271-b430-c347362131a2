@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { useSiteForm } from "@/components/kit/submitForm";
+import AuroraBackground from "@/components/backgrounds/AuroraBackground";
 import {
   Check,
   Send,
@@ -147,7 +148,8 @@ export default function ApplyPage() {
   };
 
   return (
-    <div className="pt-28 pb-20 px-4 sm:px-6 lg:px-8 space-y-12 text-foreground">
+    <div className="relative overflow-hidden pt-28 pb-20 px-4 sm:px-6 lg:px-8 space-y-12 text-foreground">
+      <AuroraBackground animated soft className="absolute inset-0 -z-10" />
       {/* Page Title & Subtitle */}
       <div className="w-[var(--container)] mx-auto max-w-4xl space-y-4 text-center">
         <div className="inline-flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase text-[#244BE8]">
