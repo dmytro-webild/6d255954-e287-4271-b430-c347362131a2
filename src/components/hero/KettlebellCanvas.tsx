@@ -1,9 +1,59 @@
 "use client";
 
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, Component, type ReactNode } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
+// --- Local Model Error Boundary ---
+interface ErrorBoundaryProps {
+  children: ReactNode;
+  fallback: ReactNode;
+  onError?: () => void;
+}
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+}
+
+class CanvasErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
+  constructor(props: ErrorBoundaryProps) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError(): ErrorBoundaryState {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error: Error) {
+    console.warn("WebGL / 3D Canvas render error caught safely:", error);
+    this.props.onError?.();
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback;
+    }
+    return this.props.children;
+  }
+}
+
+// --- Helper to check WebGL context availability ---
+function isWebGLAvailable(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const canvas = document.createElement("canvas");
+    const gl =
+      canvas.getContext("webgl") ||
+      canvas.getContext("experimental-webgl") ||
+      canvas.getContext("webgl2");
+    return !!(gl && gl instanceof WebGLRenderingContext);
+  } catch {
+    return false;
+  }
+}
+
+// --- 3D Kettlebell Mesh ---
 function KettlebellMesh({ isReducedMotion }: { isReducedMotion: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
   const lightRef = useRef<THREE.PointLight>(null);
@@ -42,7 +92,7 @@ function KettlebellMesh({ isReducedMotion }: { isReducedMotion: boolean }) {
       {/* Top Soft Key Light */}
       <directionalLight color="#ffffff" intensity={0.8} position={[-3, 5, -2]} />
 
-      {/* Main Kettlebell Body (Cast Iron Sphere flattened at bottom) */}
+      {/* Main Kettlebell Body */}
       <mesh position={[0, -0.3, 0]} castShadow receiveShadow>
         <sphereGeometry args={[1.15, 64, 64]} />
         <meshStandardMaterial
@@ -71,7 +121,7 @@ function KettlebellMesh({ isReducedMotion }: { isReducedMotion: boolean }) {
         <meshStandardMaterial color="#161820" roughness={0.5} metalness={0.8} />
       </mesh>
 
-      {/* Handle Loop (Cast Iron Torus Top) */}
+      {/* Handle Loop */}
       <mesh position={[0, 1.05, 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.58, 0.16, 32, 64, Math.PI]} />
         <meshStandardMaterial color="#1b1e27" roughness={0.45} metalness={0.85} />
@@ -86,44 +136,85 @@ function KettlebellMesh({ isReducedMotion }: { isReducedMotion: boolean }) {
   );
 }
 
+// --- Static Kettlebell Fallback Component with Cobalt Lighting ---
+function StaticKettlebellFallback() {
+  return (
+    <div className="relative flex items-center justify-center w-full h-full min-h-[360px] md:min-h-[480px] lg:min-h-[560px]">
+      {/* Cobalt Glow Aura */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none -z-10">
+        <div className="w-64 h-64 md:w-80 md:h-80 lg:w-[420px] lg:h-[420px] rounded-full bg-[#244BE8]/30 blur-[110px] animate-pulse" />
+      </div>
+
+      {/* Cobalt Radial Lighting Sweep Accent */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(36,75,232,0.22)_0%,transparent_70%)] pointer-events-none" />
+
+      {/* Static Kettlebell Image with Cobalt Lighting Filter */}
+      <div className="relative flex items-center justify-center w-64 h-64 md:w-80 md:h-80 lg:w-[380px] lg:h-[380px]">
+        <img
+          src="https://img.b2bpic.net/free-photo/kettlebell-gym-equipment-still-life_23-2151739276.jpg"
+          alt="Black cast iron kettlebell equipment with cobalt lighting"
+          className="w-full h-full object-contain filter drop-shadow-[0_25px_50px_rgba(36,75,232,0.45)] transition-transform duration-700 hover:scale-[1.02]"
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function KettlebellCanvas() {
-  const [isMobileOrReduced, setIsMobileOrReduced] = useState(false);
+  const [canRenderWebGL, setCanRenderWebGL] = useState(false);
+  const [webglInitialized, setWebglInitialized] = useState(false);
+  const [hasWebGLError, setHasWebGLError] = useState(false);
+  const [isReducedMotion, setIsReducedMotion] = useState(false);
 
   useEffect(() => {
-    const checkMotion = () => {
-      const isSmallScreen = window.innerWidth < 768;
-      const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      setIsMobileOrReduced(isSmallScreen || prefersReduced);
-    };
+    // 1. Check motion preferences
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setIsReducedMotion(prefersReduced);
 
-    checkMotion();
-    window.addEventListener("resize", checkMotion);
-    return () => window.removeEventListener("resize", checkMotion);
+    // 2. Check WebGL support
+    const available = isWebGLAvailable();
+    setCanRenderWebGL(available);
   }, []);
+
+  // If WebGL is not available or an error occurred, render static fallback directly
+  if (!canRenderWebGL || hasWebGLError) {
+    return (
+      <div className="relative w-full h-[360px] md:h-[480px] lg:h-[560px] flex items-center justify-center pointer-events-none isolate">
+        <StaticKettlebellFallback />
+      </div>
+    );
+  }
 
   return (
     <div className="relative w-full h-[360px] md:h-[480px] lg:h-[560px] flex items-center justify-center pointer-events-none isolate">
-      {isMobileOrReduced ? (
-        // Mobile / Reduced Motion Lightweight Fallback
-        <div className="relative flex items-center justify-center w-64 h-64 md:w-80 md:h-80">
-          <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#244BE8]/30 via-transparent to-transparent blur-2xl animate-pulse" />
-          <img
-            src="https://img.b2bpic.net/free-photo/kettlebell-gym-equipment-still-life_23-2151739276.jpg"
-            alt="Kettlebell gym equipment still life"
-            className="w-full h-full object-contain filter drop-shadow-[0_20px_40px_rgba(36,75,232,0.3)] transition-transform duration-700 hover:scale-105"
-          />
-        </div>
-      ) : (
-        // Full 3D Interactive WebGL Stage
+      {/* Static Kettlebell Fallback (shows by default while WebGL initializes or if 3D fails) */}
+      {!webglInitialized && <StaticKettlebellFallback />}
+
+      {/* Local Error Boundary wrapping 3D Canvas */}
+      <CanvasErrorBoundary
+        fallback={<StaticKettlebellFallback />}
+        onError={() => setHasWebGLError(true)}
+      >
         <Canvas
           camera={{ position: [0, 0, 4.2], fov: 45 }}
-          className="w-full h-full"
+          className={`w-full h-full transition-opacity duration-700 ${
+            webglInitialized ? "opacity-100" : "opacity-0"
+          }`}
           gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+          onCreated={({ gl }) => {
+            setWebglInitialized(true);
+            const domElement = gl.domElement;
+            const handleContextLost = (e: Event) => {
+              e.preventDefault();
+              setHasWebGLError(true);
+            };
+            domElement.addEventListener("webglcontextlost", handleContextLost);
+          }}
         >
           <ambientLight intensity={0.4} />
-          <KettlebellMesh isReducedMotion={isMobileOrReduced} />
+          <KettlebellMesh isReducedMotion={isReducedMotion} />
         </Canvas>
-      )}
+      </CanvasErrorBoundary>
     </div>
   );
 }
