@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "motion/react";
 import KettlebellCanvas from "@/components/hero/KettlebellCanvas";
@@ -12,11 +11,12 @@ const RollButtonLink = ({ text, to }: { text: string; to: string }) => {
     <motion.div
       initial={reduce ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: slow, ease, delay: 0.2 }}
+      transition={{ duration: slow, ease, delay: 0.1 }}
+      className="w-full sm:w-auto"
     >
       <Link
         to={to}
-        className="btn-primary group w-full sm:w-auto min-w-[14rem] justify-between px-6 py-3.5 bg-[#244BE8] hover:bg-[#1f40cd] text-white border-none shadow-lg shadow-[#244BE8]/30"
+        className="btn-primary group w-full sm:w-auto min-w-0 sm:min-w-[14rem] justify-between px-6 py-3.5 bg-[#244BE8] hover:bg-[#1f40cd] text-white border-none shadow-lg shadow-[#244BE8]/30"
       >
         <span className="btn-label">{text}</span>
         <svg
@@ -40,8 +40,8 @@ const RollAnchorLink = ({ text, href }: { text: string; href: string }) => {
       href={href}
       initial={reduce ? false : { opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: slow, ease, delay: 0.26 }}
-      className="btn-secondary group w-full sm:w-auto min-w-[13rem] justify-between px-6 py-3.5 text-[#F6F3EC] border-white/20 hover:border-white/40"
+      transition={{ duration: slow, ease, delay: 0.15 }}
+      className="btn-secondary group w-full sm:w-auto min-w-0 sm:min-w-[13rem] justify-between px-6 py-3.5 text-[#F6F3EC] border-white/20 hover:border-white/40"
     >
       <span className="btn-label">{text}</span>
       <svg
@@ -59,11 +59,6 @@ const RollAnchorLink = ({ text, href }: { text: string; href: string }) => {
 export default function HeroCinematic() {
   const reduce = useReducedMotion();
   const { ease, slow } = useKitMotion();
-  const [go] = useState(true);
-
-  const tag = "PRIVATE 1:1 PERSONAL TRAINING";
-  const tagChars = Array.from(tag);
-  const words = ["Train", "for", "who", "you’re", "becoming."];
 
   return (
     <section aria-label="Hero Section" className="relative overflow-x-clip bg-[#111318] text-[#F6F3EC] pt-28 pb-16 lg:pt-36 lg:pb-24">
@@ -81,47 +76,23 @@ export default function HeroCinematic() {
         {/* Left Column */}
         <div className="lg:col-span-7 flex flex-col items-start z-10">
           {/* Tag */}
-          <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase leading-[1.5] text-[#244BE8]">
-            <span className="w-2 h-2 rounded-full bg-[#244BE8] animate-pulse" />
-            <div aria-hidden="true" className="flex whitespace-nowrap font-bold">
-              {tagChars.map((char, i) => (
-                <motion.div
-                  key={i}
-                  initial={reduce ? false : { opacity: 0 }}
-                  animate={go ? { opacity: 1 } : undefined}
-                  transition={{ duration: 0.01, delay: i * 0.015 }}
-                  className="whitespace-pre"
-                >
-                  {char}
-                </motion.div>
-              ))}
-            </div>
+          <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase leading-[1.5] text-[#244BE8] font-bold">
+            <span className="w-2 h-2 rounded-full bg-[#244BE8] shrink-0 animate-pulse" />
+            <span>PRIVATE 1:1 PERSONAL TRAINING</span>
           </div>
 
-          {/* Title */}
+          {/* Title - Renders immediately without fade-in animation */}
           <h1
-            aria-label="Train for who you’re becoming."
-            className="mt-6 text-balance text-[length:calc(var(--text-h1)*0.95)] font-[family-name:var(--font-heading)] font-semibold leading-[0.98] tracking-[-0.045em] text-[#F6F3EC]"
+            className="mt-6 text-balance text-3xl sm:text-5xl lg:text-6xl font-[family-name:var(--font-heading)] font-semibold leading-[1.02] tracking-[-0.04em] text-[#F6F3EC]"
           >
-            {words.map((word, i) => (
-              <div key={i} aria-hidden="true" className="mr-[0.24em] inline-block overflow-hidden align-top pt-[0.08em] -mt-[0.08em] pb-[0.15em] -mb-[0.15em] last:mr-0">
-                <motion.div
-                  initial={reduce ? false : { y: "110%" }}
-                  animate={go ? { y: "0%" } : undefined}
-                  transition={{ duration: slow, ease, delay: 0.2 + i * 0.04 }}
-                  className={i >= 3 ? "text-[#244BE8]" : "text-[#F6F3EC]"}
-                >
-                  {word}
-                </motion.div>
-              </div>
-            ))}
+            Train for <span className="text-[#244BE8]">who you’re becoming.</span>
           </h1>
 
           {/* Description */}
           <motion.p
-            initial={reduce ? false : { opacity: 0, y: 16 }}
-            animate={go ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: slow, ease, delay: 0.12 }}
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: slow, ease, delay: 0.08 }}
             className="mt-6 max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.4] text-[#F6F3EC]/80"
           >
             Train with me live online, or request private training in your city.
@@ -136,9 +107,9 @@ export default function HeroCinematic() {
           {/* Bullets */}
           <motion.div
             initial={reduce ? false : { opacity: 0 }}
-            animate={go ? { opacity: 1 } : undefined}
-            transition={{ duration: slow, ease, delay: 0.4 }}
-            className="mt-10 pt-6 flex flex-wrap items-center gap-6 font-mono text-[length:var(--text-label)] text-[#F6F3EC]/70 border-t border-white/10 w-full"
+            animate={{ opacity: 1 }}
+            transition={{ duration: slow, ease, delay: 0.2 }}
+            className="mt-10 pt-6 flex flex-wrap items-center gap-3 sm:gap-6 font-mono text-[11px] sm:text-xs text-[#F6F3EC]/70 border-t border-white/10 w-full"
           >
             <span>• Private 1:1 Coaching</span>
             <span>• Live 1:1 Virtual</span>
@@ -147,7 +118,7 @@ export default function HeroCinematic() {
         </div>
 
         {/* Right Column: Isolated Black Kettlebell Artwork */}
-        <div className="lg:col-span-5 relative flex items-center justify-center min-h-[380px] sm:min-h-[460px] w-full isolate">
+        <div className="lg:col-span-5 relative flex items-center justify-center min-h-[340px] sm:min-h-[460px] w-full isolate">
           <KettlebellCanvas />
         </div>
       </div>
