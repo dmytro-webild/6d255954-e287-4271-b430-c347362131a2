@@ -11,7 +11,7 @@ export default function TrainingPackages() {
     {
       id: "virtual",
       name: "Live Virtual 1:1",
-      badge: "MOST POPULAR",
+      badge: "VIRTUAL COACHING",
       icon: Video,
       price: "$560",
       period: "per four weeks",
@@ -25,7 +25,6 @@ export default function TrainingPackages() {
         "Direct communication between sessions",
       ],
       ctaText: "Apply for Live Virtual",
-      popular: true,
     },
     {
       id: "in-person",
@@ -44,7 +43,6 @@ export default function TrainingPackages() {
         "Pre-session readiness audit",
       ],
       ctaText: "Apply for In-Person",
-      popular: false,
     },
     {
       id: "travel",
@@ -63,7 +61,6 @@ export default function TrainingPackages() {
         "Worldwide availability upon approval",
       ],
       ctaText: "Apply for Dedicated Travel",
-      popular: false,
     },
   ];
 
@@ -76,7 +73,7 @@ export default function TrainingPackages() {
           {/* Section Tag */}
           <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase text-[#244BE8]">
             <span className="size-2 rounded-full bg-[#244BE8]" />
-            <span>PRICING & ARCHITECTURE</span>
+            <span>TRAINING PACKAGES</span>
           </div>
 
           {/* Title & Subtitle */}
@@ -116,9 +113,7 @@ export default function TrainingPackages() {
                   className="h-full"
                 >
                   <div
-                    className={`kit-card flex h-full flex-col p-[clamp(1.25rem,1.8vw,1.75rem)] border relative ${
-                      pkg.popular ? "border-[#244BE8] bg-gradient-to-b from-[#1b223c]/50 to-card" : "border-border/40"
-                    }`}
+                    className="kit-card flex h-full flex-col p-[clamp(1.25rem,1.8vw,1.75rem)] border border-border/40 hover:border-[#244BE8]/40 transition-colors relative"
                   >
                     {/* Badge */}
                     <div className="flex items-center justify-between mb-4">
@@ -164,7 +159,7 @@ export default function TrainingPackages() {
                     <div className="mt-8 pt-4">
                       <Link
                         to={`/apply?package=${pkg.id}`}
-                        className={`w-full ${pkg.popular ? "btn-primary" : "btn-secondary"} justify-between px-5 py-3`}
+                        className="w-full btn-primary justify-between px-5 py-3"
                       >
                         <span className="btn-label">{pkg.ctaText}</span>
                         <svg

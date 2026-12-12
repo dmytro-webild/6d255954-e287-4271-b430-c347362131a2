@@ -39,7 +39,7 @@ export default function HomepageApplyCta() {
 
             {/* Subtitle */}
             <p className="text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed">
-              Accepting clients committed to consistent execution, real communication, and physical adaptation. Applications are reviewed within 24 hours.
+              Accepting clients committed to consistent execution, real communication, and physical adaptation. Applications are reviewed promptly.
             </p>
 
             {/* Features check list */}
@@ -54,7 +54,7 @@ export default function HomepageApplyCta() {
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 text-[#244BE8]" />
-                <span>Absolute Discretion</span>
+                <span>Complete Privacy</span>
               </div>
             </div>
 
