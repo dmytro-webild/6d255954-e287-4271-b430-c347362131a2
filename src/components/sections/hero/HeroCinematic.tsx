@@ -72,7 +72,7 @@ export default function HeroCinematic() {
 
       {/* Oversized CHOICE Backdrop */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden -z-10">
-        <span className="font-heading font-extrabold text-[22vw] sm:text-[24vw] leading-none tracking-tighter text-[#F6F3EC]/[0.035] uppercase whitespace-nowrap blur-[1px]">
+        <span className="font-[family-name:var(--font-heading)] font-extrabold text-[22vw] sm:text-[24vw] leading-none tracking-tighter text-[#F6F3EC]/[0.035] uppercase whitespace-nowrap blur-[1px]">
           CHOICE
         </span>
       </div>
@@ -146,27 +146,9 @@ export default function HeroCinematic() {
           </motion.div>
         </div>
 
-        {/* Right Column: Isolated Black Kettlebell with Subtle Cobalt Rim Lighting */}
+        {/* Right Column: Isolated Black Kettlebell Artwork */}
         <div className="lg:col-span-5 relative flex items-center justify-center min-h-[380px] sm:min-h-[460px] w-full isolate">
-          {/* Subtle Cobalt #244BE8 Rim Lighting Glow Background */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none -z-10">
-            <div className="w-64 h-64 sm:w-80 sm:h-80 lg:w-[420px] lg:h-[420px] rounded-full bg-[#244BE8]/30 blur-[95px] animate-pulse" />
-          </div>
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(36,75,232,0.25)_0%,transparent_70%)] pointer-events-none" />
-
-          {/* Isolated Black Kettlebell Image with Cobalt Rim Lighting */}
-          <div className="relative flex items-center justify-center w-72 h-72 sm:w-96 sm:h-96 lg:w-[420px] lg:h-[420px]">
-            <img
-              src="https://img.b2bpic.net/free-photo/close-up-man-training-with-weights_23-2148603882.jpg"
-              alt="Close-up man training with weights"
-              className="w-full h-full object-contain filter drop-shadow-[0_20px_50px_rgba(36,75,232,0.65)] drop-shadow-[0_0_30px_rgba(36,75,232,0.45)] transition-transform duration-700 hover:scale-[1.02]"
-            />
-          </div>
-
-          {/* Optional WebGL 3D Canvas Enhancement */}
-          <div className="absolute inset-0 pointer-events-none opacity-0 sm:opacity-100 transition-opacity">
-            <KettlebellCanvas />
-          </div>
+          <KettlebellCanvas />
         </div>
       </div>
     </section>

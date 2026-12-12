@@ -136,25 +136,36 @@ function KettlebellMesh({ isReducedMotion }: { isReducedMotion: boolean }) {
   );
 }
 
-// --- Static Kettlebell Fallback Component with Cobalt Lighting ---
+// --- Static Kettlebell Artwork Component (Default Artwork without WebGL) ---
 function StaticKettlebellFallback() {
   return (
-    <div className="relative flex items-center justify-center w-full h-full min-h-[360px] md:min-h-[480px] lg:min-h-[560px]">
-      {/* Cobalt Glow Aura */}
+    <div className="relative flex items-center justify-center w-full h-full min-h-[360px] md:min-h-[460px] lg:min-h-[520px] select-none isolate">
+      {/* Oversized, Low-Contrast CHOICE Lettering Behind Kettlebell */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden -z-20">
+        <span className="font-[family-name:var(--font-heading)] font-black text-[130px] sm:text-[170px] lg:text-[230px] leading-none tracking-tighter text-[#F6F3EC]/[0.038] uppercase whitespace-nowrap select-none">
+          CHOICE
+        </span>
+      </div>
+
+      {/* Subtle Cobalt #244BE8 Edge Lighting Glow Background */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none -z-10">
-        <div className="w-64 h-64 md:w-80 md:h-80 lg:w-[420px] lg:h-[420px] rounded-full bg-[#244BE8]/30 blur-[110px] animate-pulse" />
+        <div className="w-64 h-64 sm:w-80 sm:h-80 lg:w-[420px] lg:h-[420px] rounded-full bg-[#244BE8]/25 blur-[100px] animate-pulse" />
       </div>
 
       {/* Cobalt Radial Lighting Sweep Accent */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(36,75,232,0.22)_0%,transparent_70%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(36,75,232,0.28)_0%,transparent_70%)] pointer-events-none -z-10" />
 
-      {/* Static Kettlebell Image with Cobalt Lighting Filter */}
-      <div className="relative flex items-center justify-center w-64 h-64 md:w-80 md:h-80 lg:w-[380px] lg:h-[380px]">
-        <img
-          src="https://img.b2bpic.net/free-photo/kettlebell-gym-equipment-still-life_23-2151739276.jpg"
-          alt="isolated black kettlebell"
-          className="w-full h-full object-contain filter drop-shadow-[0_25px_50px_rgba(36,75,232,0.45)] transition-transform duration-700 hover:scale-[1.02]"
-        />
+      {/* Single Isolated Black Cast-Iron Kettlebell with Transparent Background, Cobalt Edge Lighting & Soft Shadow */}
+      <div className="relative flex flex-col items-center justify-center w-64 h-64 sm:w-80 sm:h-80 lg:w-[390px] lg:h-[390px] z-10">
+        <div className="relative w-full h-full flex items-center justify-center">
+          <img
+            src="photo://isolated black cast iron kettlebell on transparent background"
+            alt="Isolated black cast-iron kettlebell"
+            className="w-full h-full object-contain filter drop-shadow-[0_0_35px_rgba(36,75,232,0.55)] drop-shadow-[0_25px_45px_rgba(0,0,0,0.85)] transition-transform duration-700 hover:scale-[1.02]"
+          />
+        </div>
+        {/* Soft Contact Shadow Underneath */}
+        <div className="w-48 h-5 sm:w-64 sm:h-7 rounded-[100%] bg-black/80 blur-md -mt-5 pointer-events-none" />
       </div>
     </div>
   );
