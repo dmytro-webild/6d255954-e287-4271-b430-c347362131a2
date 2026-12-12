@@ -157,8 +157,8 @@ export default function HeroCinematic() {
           {/* Isolated Black Kettlebell Image with Cobalt Rim Lighting */}
           <div className="relative flex items-center justify-center w-72 h-72 sm:w-96 sm:h-96 lg:w-[420px] lg:h-[420px]">
             <img
-              src="photo://isolated black kettlebell"
-              alt="Isolated black kettlebell with cobalt rim lighting"
+              src="https://img.b2bpic.net/free-photo/close-up-man-training-with-weights_23-2148603882.jpg"
+              alt="Close-up man training with weights"
               className="w-full h-full object-contain filter drop-shadow-[0_20px_50px_rgba(36,75,232,0.65)] drop-shadow-[0_0_30px_rgba(36,75,232,0.45)] transition-transform duration-700 hover:scale-[1.02]"
             />
           </div>
