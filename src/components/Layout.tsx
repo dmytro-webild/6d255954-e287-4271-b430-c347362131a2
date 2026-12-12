@@ -194,7 +194,7 @@ export default function Layout() {
           </div>
 
           <div className="pt-8 border-t border-border/30 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted-foreground">
-            <span>© {new Date().getFullYear()} BUILT BY CHOICE. All rights reserved.</span>
+            <span>© 2026 BUILT BY CHOICE LLC. All rights reserved.</span>
             <span>Private Coaching, By Application.</span>
           </div>
         </div>
