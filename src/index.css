@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:ital,wght@0,300..900;1,300..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:ital,wght@0,300..900;1,300..900&family=DM+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -7,16 +7,17 @@
   --breakpoint-lg: 55rem;
 }
 
+/* webild:theme-ai */
 :root {
-  --primary-cta: #244BE8;
-  --primary-cta-text: #ffffff;
-  --secondary-cta: #171924;
-  --secondary-cta-text: #F6F3EC;
-  --background-accent: #244BE8;
+  --primary-cta: #1f2027;
+  --primary-cta-text: #e3deea;
+  --secondary-cta: #ffffff;
+  --secondary-cta-text: #1f2027;
+  --background-accent: #627dc6;
 
-  --background: #111318;
-  --foreground: #F6F3EC;
-  --card: #171924;
+  --background: #e3deea;
+  --foreground: #1f2027;
+  --card: #ffffff;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -24,26 +25,26 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #181b26;
-  --muted-foreground: #a19d93;
+  --muted: #d9d4df;
+  --muted-foreground: #5a5b64;
   --accent: var(--background-accent);
-  --accent-foreground: #ffffff;
-  --deep: #0b0c10;
-  --deep-foreground: #F6F3EC;
+  --accent-foreground: #14141b;
+  --deep: #ece7f3;
+  --deep-foreground: #1f2027;
   --destructive: #e5484d;
-  --destructive-foreground: #ffffff;
+  --destructive-foreground: #161616;
   --border: rgba(246, 243, 236, 0.12);
   --input: rgba(246, 243, 236, 0.2);
   --ring: var(--primary-cta);
-  --tint-1: #1a2240;
-  --tint-2: #121830;
-  --tint-3: #0d1226;
+  --tint-1: #bbccf3;
+  --tint-2: #cad8f9;
+  --tint-3: #d4e0fd;
   --glow: var(--accent);
   --glass: var(--background);
   --accent-glass: color-mix(in srgb, var(--accent) 70%, transparent);
   --model-tone: dark;
 
-  --font-heading: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-body: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-label: "IBM Plex Mono", ui-monospace, Menlo, monospace;
   --heading-weight: 500;
