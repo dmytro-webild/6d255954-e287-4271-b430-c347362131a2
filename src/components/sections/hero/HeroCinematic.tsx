@@ -38,7 +38,7 @@ export default function HeroCinematic() {
 
           {/* Subhead / Service Description */}
           <ColorBlockReveal flow direction="right" colorClassName="bg-[#F4EFE6]" delay={0.35}>
-            <p className="max-w-[34rem] text-balance text-base sm:text-xl font-sans leading-relaxed text-muted-foreground">
+            <p className="max-w-[34rem] text-balance text-base sm:text-xl font-sans leading-relaxed text-[#F4EFE6]/90">
               Train with me live online, or request private training in your city.
             </p>
           </ColorBlockReveal>
