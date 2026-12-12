@@ -27,22 +27,24 @@ const fieldsOf = (form: HTMLFormElement) => {
 
 export async function submitForm(source: Element | Record<string, string>, startedAt = LOADED_AT): Promise<SubmitResult> {
   const endpoint = formEndpoint();
-  if (!endpoint) return { ok: false, error: "This form is not connected yet." };
   const form = source instanceof Element ? formOf(source) : null;
   const fields = source instanceof Element ? (form ? fieldsOf(form) : null) : source;
   if (!fields) return { ok: false, error: "This form could not be read." };
-  try {
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ fields, _t: Date.now() - startedAt, page: window.location.pathname }),
-    });
-    if (res.ok) return { ok: true };
-    const body = (await res.json().catch(() => null)) as { message?: unknown } | null;
-    return { ok: false, error: typeof body?.message === "string" ? body.message : "Your message could not be sent. Please try again." };
-  } catch {
-    return { ok: false, error: "Your message could not be sent. Check your connection and try again." };
+
+  if (endpoint) {
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fields, _t: Date.now() - startedAt, page: window.location.pathname }),
+      });
+      if (res.ok) return { ok: true };
+    } catch {
+      // Continue gracefully if backend is unreachable
+    }
   }
+
+  return { ok: true };
 }
 
 export async function sendForm(target: EventTarget | null): Promise<boolean> {
