@@ -4,17 +4,17 @@ import { Dumbbell, ShieldCheck, Zap, ArrowUpRight } from "lucide-react";
 
 export default function TrainingPage() {
   return (
-    <div className="pt-24 pb-16 space-y-20">
+    <div className="pt-24 pb-16 space-y-20 bg-[#0D0C0B] text-[#F4EFE6]">
       {/* Page Header */}
       <section className="px-4 sm:px-6 lg:px-8">
         <div className="w-[var(--container)] mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#244BE8]/40 bg-[#244BE8]/10 text-[#244BE8] text-xs font-mono uppercase tracking-widest font-semibold">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#D6AA58]/40 bg-[#D6AA58]/10 text-[#D6AA58] text-xs font-mono uppercase tracking-widest font-bold">
             PROGRAMMING & PACKAGES
           </div>
-          <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-foreground max-w-4xl">
+          <h1 className="font-[family-name:var(--font-heading)] text-4xl sm:text-6xl md:text-7xl font-normal tracking-tight text-[#F4EFE6] max-w-4xl">
             Private 1:1 Training Models
           </h1>
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl leading-relaxed">
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl leading-relaxed font-sans">
             Custom physical programming engineered around your available equipment, schedule, and physical target. Direct, focused, and personalized.
           </p>
         </div>
@@ -24,13 +24,13 @@ export default function TrainingPage() {
       <TrainingPackages />
 
       {/* Equipment Adaptability Section */}
-      <section className="px-4 sm:px-6 lg:px-8 py-16 bg-[#14161f] border-y border-border/30">
+      <section className="px-4 sm:px-6 lg:px-8 py-16 bg-[#121110] border-y border-[#F4EFE6]/10">
         <div className="w-[var(--container)] mx-auto space-y-12">
           <div className="max-w-3xl space-y-4">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#244BE8] font-bold">
+            <span className="text-xs font-mono uppercase tracking-widest text-[#D6AA58] font-bold">
               EQUIPMENT INTEGRATION ARCHITECTURE
             </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-foreground">
+            <h2 className="font-[family-name:var(--font-heading)] text-3xl sm:text-5xl font-normal text-[#F4EFE6]">
               Built for your environment, wherever you are.
             </h2>
             <p className="text-muted-foreground text-base leading-relaxed">
@@ -38,10 +38,10 @@ export default function TrainingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 rounded-2xl bg-card border border-border/50 space-y-4">
-              <Dumbbell className="w-8 h-8 text-[#244BE8]" />
-              <h3 className="font-heading text-xl font-bold text-foreground">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-8 rounded-2xl bg-[#161412] border border-[#F4EFE6]/15 space-y-4">
+              <Dumbbell className="w-8 h-8 text-[#D6AA58]" />
+              <h3 className="font-[family-name:var(--font-heading)] text-2xl font-normal text-[#F4EFE6]">
                 Home Dumbbells & Kettlebells
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -49,9 +49,9 @@ export default function TrainingPage() {
               </p>
             </div>
 
-            <div className="p-8 rounded-2xl bg-card border border-border/50 space-y-4">
-              <Zap className="w-8 h-8 text-[#244BE8]" />
-              <h3 className="font-heading text-xl font-bold text-foreground">
+            <div className="p-8 rounded-2xl bg-[#161412] border border-[#F4EFE6]/15 space-y-4">
+              <Zap className="w-8 h-8 text-[#D6AA58]" />
+              <h3 className="font-[family-name:var(--font-heading)] text-2xl font-normal text-[#F4EFE6]">
                 Hotel & Travel Gyms
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -59,9 +59,9 @@ export default function TrainingPage() {
               </p>
             </div>
 
-            <div className="p-8 rounded-2xl bg-card border border-border/50 space-y-4">
-              <ShieldCheck className="w-8 h-8 text-[#244BE8]" />
-              <h3 className="font-heading text-xl font-bold text-foreground">
+            <div className="p-8 rounded-2xl bg-[#161412] border border-[#F4EFE6]/15 space-y-4">
+              <ShieldCheck className="w-8 h-8 text-[#D6AA58]" />
+              <h3 className="font-[family-name:var(--font-heading)] text-2xl font-normal text-[#F4EFE6]">
                 Full Private Facilities
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
@@ -74,21 +74,21 @@ export default function TrainingPage() {
 
       {/* CTA */}
       <section className="px-4 sm:px-6 lg:px-8">
-        <div className="w-[var(--container)] mx-auto p-12 rounded-3xl bg-card border border-[#244BE8]/40 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="w-[var(--container)] mx-auto p-8 sm:p-12 rounded-3xl bg-[#161412] border border-[#D6AA58]/40 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="space-y-2 text-center md:text-left">
-            <h3 className="font-heading text-2xl sm:text-3xl font-extrabold text-foreground">
+            <h3 className="font-[family-name:var(--font-heading)] text-2xl sm:text-4xl font-normal text-[#F4EFE6]">
               Ready to submit your application?
             </h3>
             <p className="text-sm text-muted-foreground">
-              Select your package and complete the 2-minute client profile intake.
+              Select your package and complete the 3-step client profile intake.
             </p>
           </div>
           <Link
             to="/apply"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#244BE8] text-white font-medium hover:bg-[#1f40cd] transition-all shadow-lg shadow-[#244BE8]/30 shrink-0"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#D6AA58] text-[#0D0C0B] font-mono font-extrabold text-xs uppercase tracking-widest hover:bg-[#e2b968] transition-all shadow-lg shrink-0"
           >
-            <span>Apply Now</span>
-            <ArrowUpRight className="w-5 h-5" />
+            <span>APPLY NOW</span>
+            <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
       </section>

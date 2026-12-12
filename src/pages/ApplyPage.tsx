@@ -153,30 +153,30 @@ export default function ApplyPage() {
   };
 
   return (
-    <div className="relative overflow-hidden pt-28 pb-20 px-4 sm:px-6 lg:px-8 space-y-12 text-foreground">
-      <AuroraBackground animated soft className="absolute inset-0 -z-10" />
+    <div className="relative overflow-hidden pt-24 pb-20 px-4 sm:px-6 lg:px-8 space-y-12 text-[#F4EFE6] bg-[#0D0C0B]">
+      <AuroraBackground animated soft className="absolute inset-0 -z-10 opacity-30" />
       {/* Page Title & Subtitle */}
       <div className="w-[var(--container)] mx-auto max-w-4xl space-y-4 text-center">
-        <div className="inline-flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase text-[#244BE8]">
-          <ShieldCheck className="w-3.5 h-3.5" />
+        <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#D6AA58] font-bold">
+          <ShieldCheck className="w-4 h-4" />
           <span>CONFIDENTIAL CLIENT INTAKE</span>
         </div>
-        <h1 className="font-[family-name:var(--font-heading)] text-4xl sm:text-6xl font-extrabold tracking-[-0.045em] text-foreground">
+        <h1 className="font-[family-name:var(--font-heading)] text-4xl sm:text-6xl font-normal tracking-tight text-[#F4EFE6]">
           Apply for Private Coaching
         </h1>
-        <p className="text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
           Private coaching, by application only. Complete the three intake steps below to review availability and protocol alignment.
         </p>
       </div>
 
       <div className="w-[var(--container)] mx-auto max-w-4xl space-y-8">
         {/* Progress Indicator */}
-        <div className="kit-glass p-6 flex flex-col space-y-4">
+        <div className="kit-glass p-6 flex flex-col space-y-4 border border-[#F4EFE6]/10 bg-[#121110]">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase tracking-[var(--label-tracking)] font-semibold">
+            <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider font-semibold">
               INTAKE PROGRESS — STEP {step} OF 3
             </span>
-            <span className="font-mono text-[length:var(--text-label)] text-[#244BE8] uppercase font-bold">
+            <span className="font-mono text-xs text-[#D6AA58] uppercase font-bold">
               {step === 1 && "1. Training Option"}
               {step === 2 && "2. Goals & Intake"}
               {step === 3 && "3. Contact Details"}
@@ -201,21 +201,21 @@ export default function ApplyPage() {
                     if (s.num < step) setStep(s.num as 1 | 2 | 3);
                   }}
                   disabled={s.num > step}
-                  className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 p-3 border font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] transition-all ${
+                  className={`flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 p-3 rounded-xl border font-mono text-xs uppercase tracking-wider transition-all ${
                     isCurrent
-                      ? "bg-[#244BE8]/15 border-[#244BE8] text-foreground font-semibold"
+                      ? "bg-[#D6AA58]/15 border-[#D6AA58] text-[#F4EFE6] font-semibold"
                       : isCompleted
-                      ? "bg-card border-border/60 text-muted-foreground hover:border-[#244BE8]/40 cursor-pointer"
-                      : "bg-background/40 border-border/20 text-muted-foreground/50 cursor-not-allowed"
+                      ? "bg-[#161412] border-[#F4EFE6]/20 text-muted-foreground hover:border-[#D6AA58]/40 cursor-pointer"
+                      : "bg-[#0D0C0B] border-[#F4EFE6]/10 text-muted-foreground/40 cursor-not-allowed"
                   }`}
                 >
                   <div
                     className={`w-6 h-6 rounded-full text-xs font-mono font-bold flex items-center justify-center shrink-0 ${
                       isCurrent
-                        ? "bg-[#244BE8] text-white"
+                        ? "bg-[#D6AA58] text-[#0D0C0B]"
                         : isCompleted
-                        ? "bg-[#244BE8]/20 text-[#244BE8] border border-[#244BE8]"
-                        : "bg-border text-muted-foreground"
+                        ? "bg-[#D6AA58]/20 text-[#D6AA58] border border-[#D6AA58]"
+                        : "bg-muted text-muted-foreground"
                     }`}
                   >
                     {isCompleted ? <Check className="w-3.5 h-3.5" /> : s.num}
@@ -232,13 +232,13 @@ export default function ApplyPage() {
         {/* Step 1: Choose Your Training */}
         {step === 1 && (
           <form onSubmit={handleStep1Submit} className="space-y-8">
-            <div className="kit-glass p-6 sm:p-8 space-y-6">
-              <div className="flex items-center justify-between border-b border-border/40 pb-3">
-                <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-[#244BE8] font-bold flex items-center gap-2">
+            <div className="kit-glass p-6 sm:p-8 space-y-6 border border-[#F4EFE6]/10 bg-[#121110]">
+              <div className="flex items-center justify-between border-b border-[#F4EFE6]/10 pb-3">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#D6AA58] font-bold flex items-center gap-2">
                   <UserCheck className="w-4 h-4" />
                   <span>STEP 1: SELECT TRAINING PACKAGE</span>
                 </span>
-                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">
+                <span className="font-mono text-xs text-muted-foreground uppercase">
                   Transparent USD Pricing
                 </span>
               </div>
@@ -251,33 +251,33 @@ export default function ApplyPage() {
                     <div
                       key={pkg.id}
                       onClick={() => setSelectedPackage(pkg.id)}
-                      className={`kit-card p-6 border cursor-pointer transition-all flex flex-col justify-between space-y-6 ${
+                      className={`kit-card p-6 border cursor-pointer transition-all flex flex-col justify-between space-y-6 bg-[#161412] ${
                         isSelected
-                          ? "border-[#244BE8] bg-gradient-to-b from-[#1b223c]/60 to-card shadow-lg"
-                          : "border-border/40 hover:border-[#244BE8]/40"
+                          ? "border-[#D6AA58] bg-[#D6AA58]/10 shadow-lg"
+                          : "border-[#F4EFE6]/15 hover:border-[#D6AA58]/40"
                       }`}
                     >
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                          <div className="p-2.5 bg-[#244BE8]/15 text-[#244BE8]">
+                          <div className="p-2.5 rounded-full bg-[#D6AA58]/15 text-[#D6AA58]">
                             <Icon className="w-5 h-5" />
                           </div>
                           {isSelected ? (
-                            <div className="w-6 h-6 rounded-full bg-[#244BE8] text-white flex items-center justify-center">
+                            <div className="w-6 h-6 rounded-full bg-[#D6AA58] text-[#0D0C0B] flex items-center justify-center">
                               <Check className="w-4 h-4" />
                             </div>
                           ) : (
-                            <span className="text-[10px] font-mono text-muted-foreground uppercase px-2 py-0.5 border border-border/40 bg-muted">
+                            <span className="text-[10px] font-mono text-muted-foreground uppercase px-2 py-0.5 border border-[#F4EFE6]/15 rounded-full">
                               {pkg.badge}
                             </span>
                           )}
                         </div>
 
                         <div>
-                          <h3 className="font-[family-name:var(--font-heading)] font-semibold text-lg text-foreground">
+                          <h3 className="font-[family-name:var(--font-heading)] font-normal text-xl text-[#F4EFE6]">
                             {pkg.name}
                           </h3>
-                          <div className="mt-1 font-[family-name:var(--font-heading)] text-2xl font-semibold text-[#244BE8]">
+                          <div className="mt-1 font-[family-name:var(--font-heading)] text-3xl font-normal text-[#D6AA58]">
                             {pkg.price}{" "}
                             <span className="text-xs font-mono text-muted-foreground font-normal">
                               {pkg.period}
@@ -290,10 +290,10 @@ export default function ApplyPage() {
                         </p>
                       </div>
 
-                      <div className="pt-2 border-t border-border/30">
+                      <div className="pt-2 border-t border-[#F4EFE6]/10">
                         <span
                           className={`text-xs font-mono font-medium flex items-center gap-1 uppercase ${
-                            isSelected ? "text-[#244BE8]" : "text-muted-foreground"
+                            isSelected ? "text-[#D6AA58]" : "text-muted-foreground"
                           }`}
                         >
                           {isSelected ? "Selected Model" : "Click to Select"}
@@ -308,16 +308,16 @@ export default function ApplyPage() {
             <div className="flex justify-end pt-2">
               <button
                 type="submit"
-                className="btn-primary group w-full sm:w-auto justify-between px-6 sm:px-7 py-3.5"
+                className="w-full sm:w-auto inline-flex items-center justify-between px-8 py-4 rounded-full bg-[#D6AA58] text-[#0D0C0B] font-mono font-extrabold text-xs tracking-widest uppercase hover:bg-[#e2b968] transition-all shadow-md"
               >
-                <span className="btn-label">Continue to Step 2: Tell Us Your Goals</span>
+                <span>CONTINUE TO STEP 2: TELL US YOUR GOALS</span>
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 12 12"
                   fill="none"
-                  className="size-3 shrink-0 transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-[2px] group-hover:translate-x-[2px]"
+                  className="size-3 shrink-0 ml-3"
                 >
-                  <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" strokeWidth="1.2" />
+                  <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" strokeWidth="1.5" />
                 </svg>
               </button>
             </div>
@@ -327,20 +327,20 @@ export default function ApplyPage() {
         {/* Step 2: Tell Us Your Goals */}
         {step === 2 && (
           <form onSubmit={handleStep2Submit} className="space-y-8">
-            <div className="kit-glass p-6 sm:p-8 space-y-6">
-              <div className="flex items-center justify-between border-b border-border/40 pb-3">
-                <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-[#244BE8] font-bold flex items-center gap-2">
+            <div className="kit-glass p-6 sm:p-8 space-y-6 border border-[#F4EFE6]/10 bg-[#121110]">
+              <div className="flex items-center justify-between border-b border-[#F4EFE6]/10 pb-3">
+                <span className="font-mono text-xs uppercase tracking-wider text-[#D6AA58] font-bold flex items-center gap-2">
                   <Target className="w-4 h-4" />
                   <span>STEP 2: CLIENT PROFILE & GOALS</span>
                 </span>
-                <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">
+                <span className="font-mono text-xs text-muted-foreground uppercase">
                   Confidential
                 </span>
               </div>
 
               {/* Goal Chips Multi-Select */}
               <div className="space-y-3">
-                <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold block">
+                <label className="font-mono text-xs uppercase text-muted-foreground font-semibold block">
                   Select All Applicable Goals *
                 </label>
                 <div className="flex flex-wrap gap-2.5">
@@ -353,8 +353,8 @@ export default function ApplyPage() {
                         onClick={() => toggleGoalSelection(goalName)}
                         className={`px-4 py-2.5 rounded-full text-xs font-mono font-semibold transition-all flex items-center gap-2 border ${
                           isChecked
-                            ? "bg-[#244BE8] text-white border-[#244BE8] shadow-md"
-                            : "bg-background text-muted-foreground border-border hover:border-[#244BE8]/50"
+                            ? "bg-[#D6AA58] text-[#0D0C0B] border-[#D6AA58] shadow-md"
+                            : "bg-[#161412] text-muted-foreground border-[#F4EFE6]/15 hover:border-[#D6AA58]/50"
                         }`}
                       >
                         {isChecked && <Check className="w-3.5 h-3.5" />}
@@ -367,16 +367,16 @@ export default function ApplyPage() {
 
               {/* Primary Goal Dropdown */}
               <div className="space-y-2">
-                <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold block">
+                <label className="font-mono text-xs uppercase text-muted-foreground font-semibold block">
                   Primary Physical Goal *
                 </label>
                 <select
                   value={primaryGoal}
                   onChange={(e) => setPrimaryGoal(e.target.value)}
-                  className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:border-[#244BE8] focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 bg-[#161412] border border-[#F4EFE6]/15 text-[#F4EFE6] text-sm focus:border-[#D6AA58] focus:outline-none transition-colors rounded-lg"
                 >
                   {availableGoalOptions.map((g) => (
-                    <option key={g} value={g}>
+                    <option key={g} value={g} className="bg-[#161412] text-[#F4EFE6]">
                       {g}
                     </option>
                   ))}
@@ -385,7 +385,7 @@ export default function ApplyPage() {
 
               {/* Progress Description */}
               <div className="space-y-2">
-                <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold block">
+                <label className="font-mono text-xs uppercase text-muted-foreground font-semibold block">
                   What does progress look like to you? *
                 </label>
                 <textarea
@@ -394,13 +394,13 @@ export default function ApplyPage() {
                   onChange={(e) => setProgressDescription(e.target.value)}
                   rows={3}
                   placeholder="Describe your ideal physical outcome, feeling, or benchmark..."
-                  className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:border-[#244BE8] focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 bg-[#161412] border border-[#F4EFE6]/15 text-[#F4EFE6] text-sm focus:border-[#D6AA58] focus:outline-none transition-colors rounded-lg"
                 />
               </div>
 
               {/* Training Experience */}
               <div className="space-y-2">
-                <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold block">
+                <label className="font-mono text-xs uppercase text-muted-foreground font-semibold block">
                   Past & Current Training Experience *
                 </label>
                 <textarea
@@ -409,13 +409,13 @@ export default function ApplyPage() {
                   onChange={(e) => setTrainingExperience(e.target.value)}
                   rows={3}
                   placeholder="e.g. Home dumbbell strength, body composition, athletic performance"
-                  className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:border-[#244BE8] focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 bg-[#161412] border border-[#F4EFE6]/15 text-[#F4EFE6] text-sm focus:border-[#D6AA58] focus:outline-none transition-colors rounded-lg"
                 />
               </div>
 
               {/* Main Barriers */}
               <div className="space-y-2">
-                <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold block">
+                <label className="font-mono text-xs uppercase text-muted-foreground font-semibold block">
                   Main Barriers or Obstacles *
                 </label>
                 <textarea
@@ -424,14 +424,14 @@ export default function ApplyPage() {
                   onChange={(e) => setBarriers(e.target.value)}
                   rows={2}
                   placeholder="e.g. Work travel schedule, past shoulder discomfort, accountability..."
-                  className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:border-[#244BE8] focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 bg-[#161412] border border-[#F4EFE6]/15 text-[#F4EFE6] text-sm focus:border-[#D6AA58] focus:outline-none transition-colors rounded-lg"
                 />
               </div>
 
               {/* Conditional Section Based on Package */}
-              <div className="pt-4 border-t border-border/40 space-y-6">
+              <div className="pt-4 border-t border-[#F4EFE6]/10 space-y-6">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[length:var(--text-label)] uppercase text-[#244BE8] font-bold flex items-center gap-2">
+                  <span className="font-mono text-xs uppercase text-[#D6AA58] font-bold flex items-center gap-2">
                     {selectedPackage === "virtual" ? (
                       <Clock className="w-4 h-4" />
                     ) : (
@@ -449,7 +449,7 @@ export default function ApplyPage() {
                   /* Virtual Conditional Fields */
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold block">
+                      <label className="font-mono text-xs uppercase text-muted-foreground font-semibold block">
                         Time Zone *
                       </label>
                       <input
@@ -458,29 +458,29 @@ export default function ApplyPage() {
                         value={timeZone}
                         onChange={(e) => setTimeZone(e.target.value)}
                         placeholder="EST (UTC-5)"
-                        className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:border-[#244BE8] focus:outline-none transition-colors"
+                        className="w-full px-4 py-3 bg-[#161412] border border-[#F4EFE6]/15 text-[#F4EFE6] text-sm focus:border-[#D6AA58] focus:outline-none transition-colors rounded-lg"
                       />
                     </div>
 
                     <div className="space-y-2">
-                      <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold block">
+                      <label className="font-mono text-xs uppercase text-muted-foreground font-semibold block">
                         Available Days Per Week *
                       </label>
                       <select
                         value={weeklyDays}
                         onChange={(e) => setWeeklyDays(e.target.value)}
-                        className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:border-[#244BE8] focus:outline-none transition-colors"
+                        className="w-full px-4 py-3 bg-[#161412] border border-[#F4EFE6]/15 text-[#F4EFE6] text-sm focus:border-[#D6AA58] focus:outline-none transition-colors rounded-lg"
                       >
-                        <option value="2">2 Days / Week</option>
-                        <option value="3">3 Days / Week</option>
-                        <option value="4">4 Days / Week</option>
-                        <option value="5+">5+ Days / Week</option>
+                        <option value="2" className="bg-[#161412] text-[#F4EFE6]">2 Days / Week</option>
+                        <option value="3" className="bg-[#161412] text-[#F4EFE6]">3 Days / Week</option>
+                        <option value="4" className="bg-[#161412] text-[#F4EFE6]">4 Days / Week</option>
+                        <option value="5+" className="bg-[#161412] text-[#F4EFE6]">5+ Days / Week</option>
                       </select>
                     </div>
 
                     <div className="sm:col-span-2 space-y-2">
-                      <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold flex items-center gap-1.5">
-                        <Dumbbell className="w-3.5 h-3.5 text-[#244BE8]" />
+                      <label className="font-mono text-xs uppercase text-muted-foreground font-semibold flex items-center gap-1.5">
+                        <Dumbbell className="w-3.5 h-3.5 text-[#D6AA58]" />
                         <span>Available Equipment *</span>
                       </label>
                       <textarea
@@ -489,7 +489,7 @@ export default function ApplyPage() {
                         onChange={(e) => setEquipmentSetup(e.target.value)}
                         rows={2}
                         placeholder="e.g. 2 pairs of dumbbells (20lb & 35lb), resistance bands, workout bench..."
-                        className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:border-[#244BE8] focus:outline-none transition-colors"
+                        className="w-full px-4 py-3 bg-[#161412] border border-[#F4EFE6]/15 text-[#F4EFE6] text-sm focus:border-[#D6AA58] focus:outline-none transition-colors rounded-lg"
                       />
                     </div>
                   </div>
@@ -497,8 +497,8 @@ export default function ApplyPage() {
                   /* In-Person / Travel Conditional Fields */
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-[#244BE8]" />
+                      <label className="font-mono text-xs uppercase text-muted-foreground font-semibold flex items-center gap-1.5">
+                        <MapPin className="w-3.5 h-3.5 text-[#D6AA58]" />
                         <span>Location (City & Country) *</span>
                       </label>
                       <input
@@ -507,13 +507,13 @@ export default function ApplyPage() {
                         value={cityCountry}
                         onChange={(e) => setCityCountry(e.target.value)}
                         placeholder="e.g. London, UK or New York, US"
-                        className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:border-[#244BE8] focus:outline-none transition-colors"
+                        className="w-full px-4 py-3 bg-[#161412] border border-[#F4EFE6]/15 text-[#F4EFE6] text-sm focus:border-[#D6AA58] focus:outline-none transition-colors rounded-lg"
                       />
                     </div>
 
                     <div className="space-y-2">
-                      <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold flex items-center gap-1.5">
-                        <Calendar className="w-3.5 h-3.5 text-[#244BE8]" />
+                      <label className="font-mono text-xs uppercase text-muted-foreground font-semibold flex items-center gap-1.5">
+                        <Calendar className="w-3.5 h-3.5 text-[#D6AA58]" />
                         <span>Preferred Dates / Timeframe *</span>
                       </label>
                       <input
@@ -522,24 +522,24 @@ export default function ApplyPage() {
                         value={preferredDates}
                         onChange={(e) => setPreferredDates(e.target.value)}
                         placeholder="e.g. Next month or Oct 12-24"
-                        className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:border-[#244BE8] focus:outline-none transition-colors"
+                        className="w-full px-4 py-3 bg-[#161412] border border-[#F4EFE6]/15 text-[#F4EFE6] text-sm focus:border-[#D6AA58] focus:outline-none transition-colors rounded-lg"
                       />
                     </div>
 
                     <div className="sm:col-span-2 space-y-2">
-                      <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold flex items-center gap-1.5">
-                        <Building className="w-3.5 h-3.5 text-[#244BE8]" />
+                      <label className="font-mono text-xs uppercase text-muted-foreground font-semibold flex items-center gap-1.5">
+                        <Building className="w-3.5 h-3.5 text-[#D6AA58]" />
                         <span>Training Location Type *</span>
                       </label>
                       <select
                         value={locationType}
                         onChange={(e) => setLocationType(e.target.value)}
-                        className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:border-[#244BE8] focus:outline-none transition-colors"
+                        className="w-full px-4 py-3 bg-[#161412] border border-[#F4EFE6]/15 text-[#F4EFE6] text-sm focus:border-[#D6AA58] focus:outline-none transition-colors rounded-lg"
                       >
-                        <option value="Home Gym">Home Gym</option>
-                        <option value="Hotel Gym">Hotel / Resort Gym</option>
-                        <option value="Private Facility">Private Training Facility</option>
-                        <option value="Outdoor / Other">Outdoor / Other Location</option>
+                        <option value="Home Gym" className="bg-[#161412] text-[#F4EFE6]">Home Gym</option>
+                        <option value="Hotel Gym" className="bg-[#161412] text-[#F4EFE6]">Hotel / Resort Gym</option>
+                        <option value="Private Facility" className="bg-[#161412] text-[#F4EFE6]">Private Training Facility</option>
+                        <option value="Outdoor / Other" className="bg-[#161412] text-[#F4EFE6]">Outdoor / Other Location</option>
                       </select>
                     </div>
                   </div>
@@ -551,23 +551,23 @@ export default function ApplyPage() {
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="btn-secondary group justify-between px-6 py-3.5"
+                className="px-6 py-3.5 rounded-full bg-[#161412] border border-[#F4EFE6]/20 text-[#F4EFE6] font-mono text-xs uppercase tracking-wider font-bold hover:border-[#D6AA58] hover:text-[#D6AA58] transition-all"
               >
-                <span className="btn-label">Back to Step 1</span>
+                <span>Back to Step 1</span>
               </button>
 
               <button
                 type="submit"
-                className="btn-primary group justify-between px-7 py-3.5"
+                className="inline-flex items-center justify-between px-8 py-4 rounded-full bg-[#D6AA58] text-[#0D0C0B] font-mono font-extrabold text-xs tracking-widest uppercase hover:bg-[#e2b968] transition-all shadow-md"
               >
-                <span className="btn-label">Continue to Step 3: Contact Info</span>
+                <span>CONTINUE TO STEP 3: CONTACT INFO</span>
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 12 12"
                   fill="none"
-                  className="size-3 shrink-0 transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-[2px] group-hover:translate-x-[2px]"
+                  className="size-3 shrink-0 ml-3"
                 >
-                  <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" strokeWidth="1.2" />
+                  <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" strokeWidth="1.5" />
                 </svg>
               </button>
             </div>
@@ -576,29 +576,29 @@ export default function ApplyPage() {
 
         {/* Step 3: Contact Information */}
         {step === 3 && (
-          <div className="kit-glass p-6 sm:p-10 relative isolate">
+          <div className="kit-glass p-6 sm:p-10 border border-[#F4EFE6]/10 bg-[#121110] relative isolate">
             {form.sent ? (
               <div className="py-12 text-center space-y-6">
-                <div className="w-16 h-16 rounded-full bg-[#244BE8]/20 border border-[#244BE8] text-[#244BE8] flex items-center justify-center mx-auto">
+                <div className="w-16 h-16 rounded-full bg-[#D6AA58]/20 border border-[#D6AA58] text-[#D6AA58] flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
                 <div className="space-y-3 max-w-xl mx-auto">
-                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-[#244BE8] font-bold">
+                  <span className="font-mono text-xs uppercase tracking-widest text-[#D6AA58] font-bold">
                     CONFIRMATION
                   </span>
-                  <h2 className="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl font-semibold text-foreground">
+                  <h2 className="font-[family-name:var(--font-heading)] text-3xl sm:text-4xl font-normal text-[#F4EFE6]">
                     Application Received
                   </h2>
-                  <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
                     Application received. I’ll review your goals and availability and follow up about next steps.
                   </p>
                 </div>
                 <div className="pt-6">
                   <Link
                     to="/"
-                    className="btn-primary group justify-between px-7 py-3.5"
+                    className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#D6AA58] text-[#0D0C0B] font-mono font-extrabold text-xs tracking-widest uppercase hover:bg-[#e2b968] transition-all shadow-md"
                   >
-                    <span className="btn-label">Return to Homepage</span>
+                    <span>RETURN TO HOMEPAGE</span>
                   </Link>
                 </div>
               </div>
@@ -627,19 +627,19 @@ export default function ApplyPage() {
                   </>
                 )}
 
-                <div className="flex items-center justify-between border-b border-border/40 pb-3">
-                  <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-[#244BE8] font-bold flex items-center gap-2">
+                <div className="flex items-center justify-between border-b border-[#F4EFE6]/10 pb-3">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#D6AA58] font-bold flex items-center gap-2">
                     <UserCheck className="w-4 h-4" />
                     <span>STEP 3: CONTACT INFORMATION</span>
                   </span>
-                  <span className="font-mono text-[length:var(--text-label)] text-muted-foreground uppercase">
+                  <span className="font-mono text-xs text-muted-foreground uppercase">
                     Complete Privacy
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold block">
+                    <label className="font-mono text-xs uppercase text-muted-foreground font-semibold block">
                       First Name / Initials *
                     </label>
                     <input
@@ -649,12 +649,12 @@ export default function ApplyPage() {
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
                       placeholder="e.g. M. K. or Marcus"
-                      className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:border-[#244BE8] focus:outline-none transition-colors"
+                      className="w-full px-4 py-3 bg-[#161412] border border-[#F4EFE6]/15 text-[#F4EFE6] text-sm focus:border-[#D6AA58] focus:outline-none transition-colors rounded-lg"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold block">
+                    <label className="font-mono text-xs uppercase text-muted-foreground font-semibold block">
                       Last Name *
                     </label>
                     <input
@@ -664,14 +664,14 @@ export default function ApplyPage() {
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
                       placeholder="e.g. Vance"
-                      className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:border-[#244BE8] focus:outline-none transition-colors"
+                      className="w-full px-4 py-3 bg-[#161412] border border-[#F4EFE6]/15 text-[#F4EFE6] text-sm focus:border-[#D6AA58] focus:outline-none transition-colors rounded-lg"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold block">
+                    <label className="font-mono text-xs uppercase text-muted-foreground font-semibold block">
                       Email Address *
                     </label>
                     <input
@@ -681,12 +681,12 @@ export default function ApplyPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder=""
-                      className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:border-[#244BE8] focus:outline-none transition-colors"
+                      className="w-full px-4 py-3 bg-[#161412] border border-[#F4EFE6]/15 text-[#F4EFE6] text-sm focus:border-[#D6AA58] focus:outline-none transition-colors rounded-lg"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold block">
+                    <label className="font-mono text-xs uppercase text-muted-foreground font-semibold block">
                       Preferred Contact Method *
                     </label>
                     <select
@@ -697,23 +697,23 @@ export default function ApplyPage() {
                           e.target.value as "email" | "phone" | "whatsapp" | "sms"
                         )
                       }
-                      className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:border-[#244BE8] focus:outline-none transition-colors"
+                      className="w-full px-4 py-3 bg-[#161412] border border-[#F4EFE6]/15 text-[#F4EFE6] text-sm focus:border-[#D6AA58] focus:outline-none transition-colors rounded-lg"
                     >
-                      <option value="email">Email</option>
-                      <option value="phone">Phone Call</option>
-                      <option value="whatsapp">WhatsApp</option>
-                      <option value="sms">SMS Text</option>
+                      <option value="email" className="bg-[#161412] text-[#F4EFE6]">Email</option>
+                      <option value="phone" className="bg-[#161412] text-[#F4EFE6]">Phone Call</option>
+                      <option value="whatsapp" className="bg-[#161412] text-[#F4EFE6]">WhatsApp</option>
+                      <option value="sms" className="bg-[#161412] text-[#F4EFE6]">SMS Text</option>
                     </select>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground font-semibold flex items-center justify-between">
+                  <label className="font-mono text-xs uppercase text-muted-foreground font-semibold flex items-center justify-between">
                     <span>
                       Phone Number {isPhoneRequired ? "*" : "(Optional for email)"}
                     </span>
                     {isPhoneRequired && (
-                      <span className="text-[#244BE8] text-[10px]">Required for {contactMethod}</span>
+                      <span className="text-[#D6AA58] text-[10px]">Required for {contactMethod}</span>
                     )}
                   </label>
                   <input
@@ -723,36 +723,36 @@ export default function ApplyPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder=""
-                    className="w-full px-4 py-3 bg-background border border-border text-foreground text-sm focus:border-[#244BE8] focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 bg-[#161412] border border-[#F4EFE6]/15 text-[#F4EFE6] text-sm focus:border-[#D6AA58] focus:outline-none transition-colors rounded-lg"
                   />
                 </div>
 
                 {form.failed && (
-                  <div className="flex items-center gap-2 text-xs font-mono text-red-400 bg-red-500/10 p-3 border border-red-500/20">
+                  <div className="flex items-center gap-2 text-xs font-mono text-red-400 bg-red-500/10 p-3 border border-red-500/20 rounded-lg">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{form.error || "Submission failed. Please check required fields and retry."}</span>
                   </div>
                 )}
 
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-border/40">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#F4EFE6]/10">
                   <button
                     type="button"
                     onClick={() => setStep(2)}
-                    className="btn-secondary group w-full sm:w-auto justify-between px-6 py-3.5"
+                    className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#161412] border border-[#F4EFE6]/20 text-[#F4EFE6] font-mono text-xs uppercase tracking-wider font-bold hover:border-[#D6AA58] hover:text-[#D6AA58] transition-all"
                   >
-                    <span className="btn-label">Back to Step 2</span>
+                    <span>Back to Step 2</span>
                   </button>
 
                   <button
                     type="submit"
                     disabled={form.sending}
-                    className="btn-primary group w-full sm:w-auto justify-between px-8 py-3.5 disabled:opacity-50"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#D6AA58] text-[#0D0C0B] font-mono font-extrabold text-xs tracking-widest uppercase hover:bg-[#e2b968] transition-all shadow-md disabled:opacity-50"
                   >
                     <Send className="w-4 h-4 shrink-0" />
-                    <span className="btn-label">
+                    <span>
                       {form.sending
-                        ? "Submitting Application..."
-                        : "Submit My Training Application"}
+                        ? "SUBMITTING APPLICATION..."
+                        : "SUBMIT MY TRAINING APPLICATION"}
                     </span>
                   </button>
                 </div>

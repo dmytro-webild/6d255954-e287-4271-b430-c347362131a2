@@ -1,12 +1,9 @@
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
-import { useKitMotion } from "@/components/kit/kitMotion";
+import JetexTitle from "@/components/kit/JetexTitle";
+import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import { Check, Video, Plane, MapPin } from "lucide-react";
 
 export default function TrainingPackages() {
-  const reduce = useReducedMotion();
-  const kit = useKitMotion();
-
   const packages = [
     {
       id: "virtual",
@@ -24,7 +21,7 @@ export default function TrainingPackages() {
         "Real-time movement feedback & load adjustments",
         "Direct communication between sessions",
       ],
-      ctaText: "Apply for Live Virtual",
+      ctaText: "APPLY FOR LIVE VIRTUAL",
     },
     {
       id: "in-person",
@@ -42,7 +39,7 @@ export default function TrainingPackages() {
         "Equipment assessment at your home or facility",
         "Pre-session readiness audit",
       ],
-      ctaText: "Apply for In-Person",
+      ctaText: "APPLY FOR IN-PERSON",
     },
     {
       id: "travel",
@@ -60,124 +57,114 @@ export default function TrainingPackages() {
         "Comprehensive lifestyle & recovery management",
         "Worldwide availability upon approval",
       ],
-      ctaText: "Apply for Dedicated Travel",
+      ctaText: "APPLY FOR DEDICATED TRAVEL",
     },
   ];
 
-  const titleWords = ["Training", "Packages"];
-
   return (
-    <section id="packages" className="relative py-[var(--section-space)] text-foreground">
-      <div className="w-[var(--container)] mx-auto">
-        <div className="kit-glass flex flex-col p-[1.375rem] lg:p-[clamp(2rem,3vw,3rem)]">
-          {/* Section Tag */}
-          <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase text-[#244BE8]">
-            <span className="size-2 rounded-full bg-[#244BE8]" />
-            <span>TRAINING PACKAGES</span>
-          </div>
-
-          {/* Title & Subtitle */}
-          <div className="mt-6 flex flex-col gap-6 lg:mt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-            <h2 aria-label="Training Packages" className="min-w-0 text-balance text-[length:var(--text-h2)] leading-[1.05] tracking-[-0.045em] font-[family-name:var(--font-heading)] font-semibold">
-              {titleWords.map((word, i) => (
-                <div key={i} aria-hidden="true" className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom mr-[0.25em] last:mr-0">
-                  <motion.div
-                    initial={reduce ? false : { y: "110%" }}
-                    whileInView={{ y: "0%" }}
-                    viewport={{ once: true }}
-                    transition={{ duration: kit.base, ease: kit.ease, delay: i * 0.04 }}
-                    className="inline-block"
-                  >
-                    {word}
-                  </motion.div>
-                </div>
-              ))}
-            </h2>
-
-            <p className="max-w-[32rem] shrink-0 text-balance text-[length:var(--text-body)] leading-[1.5] text-muted-foreground">
-              Private coaching, by application. Transparent structure. Select the format that aligns with your schedule and location.
+    <section id="packages" aria-label="Training Packages Section" className="relative py-[var(--section-space)] text-foreground bg-background">
+      <div className="w-[var(--container)] mx-auto space-y-12">
+        {/* Section Tag & Heading */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="space-y-3">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#D6AA58] font-bold flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#D6AA58]" />
+              <span>TRAINING PACKAGES</span>
             </p>
+            <JetexTitle heavy="Training" serif="Packages" />
           </div>
+          <p className="max-w-md text-sm sm:text-base text-muted-foreground leading-relaxed">
+            Private coaching, by application. Transparent structure. Select the format that aligns with your schedule.
+          </p>
+        </div>
 
-          {/* Packages Columns */}
-          <ul className="mt-[clamp(2rem,3vw,3rem)] grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-4 items-stretch">
-            {packages.map((pkg, index) => {
-              const Icon = pkg.icon;
-              return (
-                <motion.li
-                  key={pkg.id}
-                  initial={reduce ? false : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: kit.slow, ease: kit.ease, delay: index * 0.08 }}
-                  className="h-full"
+        {/* Packages Columns */}
+        <ul className="grid grid-cols-1 lg:grid-cols-3 gap-[var(--gap)] items-stretch">
+          {packages.map((pkg, index) => {
+            const Icon = pkg.icon;
+            return (
+              <li key={pkg.id} className="min-w-0 h-full">
+                <ColorBlockReveal
+                  flow
+                  direction="right"
+                  colorClassName="bg-current"
+                  delay={index * 0.1}
+                  className="h-full rounded-[var(--radius-card)]"
+                  contentClassName="kit-card flex h-full flex-col p-6 sm:p-8 border border-border space-y-6 relative"
                 >
+                  {/* Top Line Accent */}
                   <div
-                    className="kit-card flex h-full flex-col p-[clamp(1.25rem,1.8vw,1.75rem)] border border-border/40 hover:border-[#244BE8]/40 transition-colors relative"
-                  >
-                    {/* Badge */}
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="p-2.5 rounded bg-[#244BE8]/15 text-[#244BE8]">
-                        <Icon className="w-5 h-5" />
-                      </div>
-                      <span className="font-mono text-[10px] uppercase tracking-widest px-2 py-0.5 rounded border border-border/60 text-muted-foreground font-semibold">
-                        {pkg.badge}
-                      </span>
-                    </div>
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-px bg-current opacity-25"
+                  />
 
-                    <h3 className="text-balance text-[length:var(--text-h3)] leading-[1.1] font-[family-name:var(--font-heading)] font-semibold">
+                  {/* Badge & Icon */}
+                  <div className="flex items-center justify-between">
+                    <div className="p-2.5 rounded-full bg-[#D6AA58]/15 text-[#D6AA58]">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full border border-border text-muted-foreground font-semibold">
+                      {pkg.badge}
+                    </span>
+                  </div>
+
+                  {/* Name & Description */}
+                  <div className="space-y-2">
+                    <h3 className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-foreground uppercase tracking-tight">
                       {pkg.name}
                     </h3>
-
-                    <p className="mt-4 text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
                       {pkg.description}
                     </p>
-
-                    <div className="mt-6 pt-4 border-t border-border/40">
-                      <p className="text-[length:min(var(--text-h2),2.5rem)] font-[family-name:var(--font-heading)] font-semibold leading-none tracking-tight text-foreground">
-                        {pkg.price}
-                      </p>
-                      <p className="mt-1.5 font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">
-                        {pkg.period}
-                      </p>
-                    </div>
-
-                    <div className="mt-6 pt-6 border-t border-border/40 flex-1 space-y-3">
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">
-                        INCLUDED IN PACKAGE:
-                      </p>
-                      <ul className="space-y-2.5">
-                        {pkg.features.map((feat, i) => (
-                          <li key={i} className="flex items-start gap-2.5 text-xs text-foreground/90">
-                            <Check className="w-4 h-4 text-[#244BE8] shrink-0 mt-0.5" />
-                            <span>{feat}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="mt-8 pt-4">
-                      <Link
-                        to={`/apply?package=${pkg.id}`}
-                        className="w-full btn-primary justify-between px-5 py-3"
-                      >
-                        <span className="btn-label">{pkg.ctaText}</span>
-                        <svg
-                          aria-hidden="true"
-                          viewBox="0 0 12 12"
-                          fill="none"
-                          className="size-3 shrink-0"
-                        >
-                          <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" strokeWidth="1.2" />
-                        </svg>
-                      </Link>
-                    </div>
                   </div>
-                </motion.li>
-              );
-            })}
-          </ul>
-        </div>
+
+                  {/* Ivory Serif Price */}
+                  <div className="pt-4 border-t border-border">
+                    <p className="font-[family-name:var(--font-accent)] text-4xl sm:text-5xl font-normal text-foreground">
+                      {pkg.price}
+                    </p>
+                    <p className="mt-1 font-mono text-xs uppercase text-[#D6AA58] font-bold">
+                      {pkg.period}
+                    </p>
+                  </div>
+
+                  {/* Features list */}
+                  <div className="pt-4 border-t border-border flex-1 space-y-3">
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">
+                      INCLUDED IN PACKAGE:
+                    </p>
+                    <ul className="space-y-2.5">
+                      {pkg.features.map((feat, i) => (
+                        <li key={i} className="flex items-start gap-2.5 text-xs text-foreground/90 leading-snug">
+                          <Check className="w-4 h-4 text-[#D6AA58] shrink-0 mt-0.5" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* CTA Button */}
+                  <div className="pt-4">
+                    <Link
+                      to={`/apply?package=${pkg.id}`}
+                      className="btn-primary w-full inline-flex items-center justify-between"
+                    >
+                      <span>{pkg.ctaText}</span>
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 12 12"
+                        fill="none"
+                        className="size-3 shrink-0"
+                      >
+                        <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" strokeWidth="1.5" />
+                      </svg>
+                    </Link>
+                  </div>
+                </ColorBlockReveal>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

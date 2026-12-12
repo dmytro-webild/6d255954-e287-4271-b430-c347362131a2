@@ -1,5 +1,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useKitMotion } from "@/components/kit/kitMotion";
+import JetexTitle from "@/components/kit/JetexTitle";
+import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 import { Target, Calendar, Activity, Sliders, CheckCircle2 } from "lucide-react";
 
 export default function HowTrainingIsBuilt() {
@@ -11,156 +13,133 @@ export default function HowTrainingIsBuilt() {
       num: "01",
       title: "Assess",
       icon: Target,
-      description:
-        "Comprehensive evaluation of your current capacity, schedule constraints, movement history, and exact equipment setup.",
+      sentence: "We evaluate your movement, schedule, equipment, and goals.",
     },
     {
       num: "02",
       title: "Program",
       icon: Calendar,
-      description:
-        "Customized training protocols built specifically for your available days, equipment, and targeted outcomes.",
+      sentence: "We build your custom training plan tailored specifically to your life.",
     },
     {
       num: "03",
       title: "Coach",
       icon: Activity,
-      description:
-        "Direct 1:1 live guidance, technical movement audits, tempo enforcement, and immediate feedback during every rep.",
+      sentence: "We guide your form, intensity, and execution in live 1:1 sessions.",
     },
     {
       num: "04",
       title: "Adjust",
       icon: Sliders,
-      description:
-        "Continuous feedback loop. Performance metrics drive systematic progression and intelligent workload adjustments.",
+      sentence: "We refine your workload each week based on real performance data.",
     },
   ];
 
-  const titleWords = ["How", "Your", "Training", "Is", "Built"];
-
   return (
-    <section id="how-built" className="relative py-[var(--section-space)] text-foreground">
-      <div className="w-[var(--container)] mx-auto">
-        <div className="kit-glass flex flex-col p-[1.375rem] lg:p-[clamp(2rem,3vw,3rem)]">
-          {/* Section Mono Tag */}
-          <div className="flex items-center gap-2 font-mono text-[length:var(--text-label)] uppercase text-[#244BE8]">
-            <span className="size-2 rounded-full bg-[#244BE8]" />
-            <span>METHODOLOGY</span>
-          </div>
-
-          {/* Title & Lead Description */}
-          <div className="mt-6 flex flex-col gap-6 lg:mt-8 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
-            <h2 aria-label="How Your Training Is Built" className="min-w-0 text-balance text-[length:var(--text-h2)] leading-[1.05] tracking-[-0.045em] font-[family-name:var(--font-heading)] font-semibold">
-              {titleWords.map((word, i) => (
-                <div key={i} aria-hidden="true" className="-mb-[0.15em] inline-block overflow-hidden pb-[0.15em] align-bottom mr-[0.25em] last:mr-0">
-                  <motion.div
-                    initial={reduce ? false : { y: "110%" }}
-                    whileInView={{ y: "0%" }}
-                    viewport={{ once: true }}
-                    transition={{ duration: kit.base, ease: kit.ease, delay: i * 0.04 }}
-                    className="inline-block"
-                  >
-                    {word}
-                  </motion.div>
-                </div>
-              ))}
-            </h2>
-
-            <p className="max-w-[28rem] shrink-0 text-balance text-[length:var(--text-body-lg)] leading-[1.4] text-muted-foreground">
-              Every client protocol is built from scratch around your real life, your equipment, and your specific physical target. No templated workouts, no generic apps.
+    <section id="how-built-section" className="relative py-[var(--section-space)] text-foreground bg-background">
+      <div className="w-[var(--container)] mx-auto space-y-12">
+        {/* Header */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="space-y-3">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#D6AA58] font-bold flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#D6AA58]" />
+              <span>METHODOLOGY</span>
             </p>
+            <JetexTitle heavy="How Your Training" serif="Is Built" />
           </div>
-
-          {/* 4 Pillars Grid */}
-          <ul className="mt-[clamp(2rem,3.5vw,3.5rem)] grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-4 xl:grid-cols-4">
-            {pillars.map((p, i) => {
-              const Icon = p.icon;
-              return (
-                <motion.li
-                  key={p.num}
-                  initial={reduce ? false : { opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: kit.slow, ease: kit.ease, delay: i * 0.08 }}
-                  className={i === 0 ? "bg-accent text-accent-foreground p-[1.75rem] flex flex-col justify-between min-h-[17rem]" : "kit-card p-[1.75rem] flex flex-col justify-between min-h-[17rem]"}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[length:var(--text-label)] font-semibold uppercase opacity-90">
-                      {p.num} / 04
-                    </span>
-                    <Icon className="w-5 h-5 opacity-80" />
-                  </div>
-
-                  <div className="flex flex-col gap-2.5 mt-8">
-                    <h3 className="text-balance text-[length:var(--text-h3)] leading-[1.1] font-[family-name:var(--font-heading)] font-semibold">
-                      {p.title}
-                    </h3>
-                    <p className="text-[length:var(--text-body)] leading-[1.5] opacity-85">
-                      {p.description}
-                    </p>
-                  </div>
-                </motion.li>
-              );
-            })}
-          </ul>
-
-          {/* Concrete Sample Goal Architecture Panel */}
-          <div className="mt-8 kit-card p-6 sm:p-10 border border-border/40 space-y-8 relative overflow-hidden">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-b border-border/40 pb-6">
-              <div className="space-y-1">
-                <span className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-[#244BE8] font-semibold">
-                  REAL CLIENT PROGRAMMING ARCHITECTURE
-                </span>
-                <h3 className="text-[length:var(--text-h3)] font-semibold leading-tight font-[family-name:var(--font-heading)]">
-                  Sample Goal: Getting Stronger with Dumbbells at Home
-                </h3>
-              </div>
-              <div className="px-3 py-1 rounded font-mono text-[length:var(--text-label)] text-[#244BE8] bg-[#244BE8]/10 border border-[#244BE8]/30 w-fit">
-                2 Days / Week Available
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="space-y-2 p-5 kit-card border border-border/30">
-                <div className="flex items-center gap-2 text-foreground font-semibold text-sm">
-                  <CheckCircle2 className="w-4 h-4 text-[#244BE8]" />
-                  <span>1. Initial Structure</span>
-                </div>
-                <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
-                  Client has 2 available days. Starts with 2 full-body sessions engineered specifically for dumbbell home efficiency.
-                </p>
-              </div>
-
-              <div className="space-y-2 p-5 kit-card border border-border/30">
-                <div className="flex items-center gap-2 text-foreground font-semibold text-sm">
-                  <CheckCircle2 className="w-4 h-4 text-[#244BE8]" />
-                  <span>2. Execution Tracking</span>
-                </div>
-                <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
-                  Client tracks exact completed reps, movement control/tempo, and working load for every set in real time.
-                </p>
-              </div>
-
-              <div className="space-y-2 p-5 kit-card border border-border/30">
-                <div className="flex items-center gap-2 text-foreground font-semibold text-sm">
-                  <CheckCircle2 className="w-4 h-4 text-[#244BE8]" />
-                  <span>3. Coach Adjustment</span>
-                </div>
-                <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed">
-                  Coach uses tracking metrics to continuously adjust loads, modify volume, and advance exercise variations each week.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3 font-mono text-[length:var(--text-label)] text-muted-foreground bg-[#244BE8]/10 border border-[#244BE8]/20 p-4">
-              <span className="w-2 h-2 rounded-full bg-[#244BE8] shrink-0" />
-              <span>
-                Result: Predictable progressive overload, zero wasted time, and maximum adaptation using only home dumbbells.
-              </span>
-            </div>
-          </div>
+          <p className="max-w-md text-sm sm:text-base text-muted-foreground leading-relaxed">
+            Built from scratch around your real life, your equipment, and your physical target. Zero templated workouts.
+          </p>
         </div>
+
+        {/* 4 Pillars Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[var(--gap)]">
+          {pillars.map((p, i) => {
+            const Icon = p.icon;
+            return (
+              <ColorBlockReveal
+                key={p.num}
+                flow
+                direction="right"
+                colorClassName="bg-current"
+                delay={i * 0.1}
+                className="h-full rounded-[var(--radius-card)]"
+                contentClassName="kit-card p-6 border border-border flex flex-col justify-between space-y-6 h-full"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs font-bold text-[#D6AA58]">
+                    {p.num} / 04
+                  </span>
+                  <Icon className="w-5 h-5 text-[#D6AA58]" />
+                </div>
+
+                <div className="space-y-2">
+                  <h3 className="font-[family-name:var(--font-heading)] text-2xl font-extrabold text-foreground uppercase tracking-tight">
+                    {p.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {p.sentence}
+                  </p>
+                </div>
+              </ColorBlockReveal>
+            );
+          })}
+        </div>
+
+        {/* Sample Plan Card */}
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: kit.slow, ease: kit.ease }}
+          className="kit-card p-6 sm:p-8 border border-border space-y-6"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-4">
+            <div className="space-y-1">
+              <span className="font-mono text-xs uppercase tracking-widest text-[#D6AA58] font-bold">
+                SAMPLE PLAN ARCHITECTURE
+              </span>
+              <h3 className="font-[family-name:var(--font-heading)] text-xl sm:text-2xl font-extrabold text-foreground uppercase">
+                Sample Plan: Getting Stronger with Dumbbells at Home
+              </h3>
+            </div>
+            <div className="px-3 py-1 rounded-full font-mono text-xs text-[#D6AA58] bg-[#D6AA58]/10 border border-[#D6AA58]/30 w-fit shrink-0">
+              2 Days / Week
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-4 rounded-[var(--radius-card)] border border-border space-y-2 bg-background/50">
+              <div className="flex items-center gap-2 text-[#D6AA58] font-mono text-xs uppercase font-bold">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>1. Initial Structure</span>
+              </div>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                2 full-body sessions engineered for dumbbell home efficiency.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-[var(--radius-card)] border border-border space-y-2 bg-background/50">
+              <div className="flex items-center gap-2 text-[#D6AA58] font-mono text-xs uppercase font-bold">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>2. Execution Tracking</span>
+              </div>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                Log reps, movement control, and working load for every set.
+              </p>
+            </div>
+
+            <div className="p-4 rounded-[var(--radius-card)] border border-border space-y-2 bg-background/50">
+              <div className="flex items-center gap-2 text-[#D6AA58] font-mono text-xs uppercase font-bold">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>3. Weekly Adjustment</span>
+              </div>
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                Coach refines load, volume, and exercise variations each week.
+              </p>
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

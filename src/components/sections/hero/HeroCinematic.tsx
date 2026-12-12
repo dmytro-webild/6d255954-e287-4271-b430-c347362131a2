@@ -1,124 +1,100 @@
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
 import KettlebellCanvas from "@/components/hero/KettlebellCanvas";
-import { useKitMotion } from "@/components/kit/kitMotion";
-import AuroraBackground from "@/components/backgrounds/AuroraBackground";
-
-const RollButtonLink = ({ text, to }: { text: string; to: string }) => {
-  const reduce = useReducedMotion();
-  const { ease, slow } = useKitMotion();
-  return (
-    <motion.div
-      initial={reduce ? false : { opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: slow, ease, delay: 0.1 }}
-      className="w-full sm:w-auto"
-    >
-      <Link
-        to={to}
-        className="btn-primary group w-full sm:w-auto min-w-0 sm:min-w-[14rem] justify-between px-6 py-3.5 bg-[#244BE8] hover:bg-[#1f40cd] text-white border-none shadow-lg shadow-[#244BE8]/30"
-      >
-        <span className="btn-label">{text}</span>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 12 12"
-          fill="none"
-          className="size-3 shrink-0 transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:-translate-y-[2px] group-hover:translate-x-[2px]"
-        >
-          <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" strokeWidth="1.2" />
-        </svg>
-      </Link>
-    </motion.div>
-  );
-};
-
-const RollAnchorLink = ({ text, href }: { text: string; href: string }) => {
-  const reduce = useReducedMotion();
-  const { ease, slow } = useKitMotion();
-  return (
-    <motion.a
-      href={href}
-      initial={reduce ? false : { opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: slow, ease, delay: 0.15 }}
-      className="btn-secondary group w-full sm:w-auto min-w-0 sm:min-w-[13rem] justify-between px-6 py-3.5 text-[#F6F3EC] border-white/20 hover:border-white/40"
-    >
-      <span className="btn-label">{text}</span>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 12 12"
-        fill="none"
-        className="size-3 shrink-0 transition-transform duration-[450ms] ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-y-[2px]"
-      >
-        <path d="M6 2.5v7M2.5 6l3.5 3.5L9.5 6" stroke="currentColor" strokeWidth="1.2" />
-      </svg>
-    </motion.a>
-  );
-};
+import ColorBlockReveal from "@/components/animation/ColorBlockReveal";
 
 export default function HeroCinematic() {
-  const reduce = useReducedMotion();
-  const { ease, slow } = useKitMotion();
-
   return (
-    <section aria-label="Hero Section" className="relative overflow-x-clip bg-[#111318] text-[#F6F3EC] pt-28 pb-16 lg:pt-36 lg:pb-24">
-      {/* Soft Drifting Aurora in Brand Colour */}
-      <AuroraBackground animated soft className="absolute inset-0 -z-10 opacity-70" />
+    <section aria-label="Hero Section" className="relative overflow-hidden bg-background text-foreground pt-12 pb-16 lg:pt-20 lg:pb-28">
+      {/* Background contour haze */}
+      <div className="kit-pattern pointer-events-none" aria-hidden="true" />
 
       {/* Oversized CHOICE Backdrop */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden -z-10">
-        <span className="font-[family-name:var(--font-heading)] font-extrabold text-[22vw] sm:text-[24vw] leading-none tracking-tighter text-[#F6F3EC]/[0.035] uppercase whitespace-nowrap blur-[1px]">
+        <span className="font-[family-name:var(--font-heading)] font-extrabold text-[24vw] leading-none tracking-tight text-[#F4EFE6]/[0.025] uppercase whitespace-nowrap select-none">
           CHOICE
         </span>
       </div>
 
-      <div className="w-[var(--container)] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* Left Column */}
-        <div className="lg:col-span-7 flex flex-col items-start z-10">
+      <div className="w-[var(--container)] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        {/* Left Column (On mobile: rendered FIRST before kettlebell artwork) */}
+        <div className="lg:col-span-7 flex flex-col items-start z-10 space-y-6">
           {/* Tag */}
-          <div className="flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase leading-[1.5] text-[#244BE8] font-bold">
-            <span className="w-2 h-2 rounded-full bg-[#244BE8] shrink-0 animate-pulse" />
-            <span>PRIVATE 1:1 PERSONAL TRAINING</span>
+          <ColorBlockReveal flow direction="right" colorClassName="bg-[#D6AA58]" delay={0.1}>
+            <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[#D6AA58] font-bold">
+              <span className="w-2 h-2 rounded-full bg-[#D6AA58] shrink-0 animate-pulse" />
+              <span>PRIVATE 1:1 PERSONAL TRAINING</span>
+            </div>
+          </ColorBlockReveal>
+
+          {/* Title - Elegant Serif/Two-voice, "becoming." in Italic Gold */}
+          <div className="space-y-1">
+            <ColorBlockReveal flow direction="right" colorClassName="bg-[#F4EFE6]" delay={0.2}>
+              <h1 className="text-balance text-4xl sm:text-6xl lg:text-7xl font-[family-name:var(--font-heading)] font-extrabold leading-[0.95] tracking-tight uppercase text-[#F4EFE6]">
+                Train for who <br className="hidden sm:inline" />
+                you’re <span className="font-[family-name:var(--font-accent)] font-normal italic lowercase text-[#D6AA58]">becoming.</span>
+              </h1>
+            </ColorBlockReveal>
           </div>
 
-          {/* Title - Renders immediately without fade-in animation */}
-          <h1
-            className="mt-6 text-balance text-3xl sm:text-5xl lg:text-6xl font-[family-name:var(--font-heading)] font-semibold leading-[1.02] tracking-[-0.04em] text-[#F6F3EC]"
-          >
-            Train for <span className="text-[#244BE8]">who you’re becoming.</span>
-          </h1>
+          {/* Subhead / Service Description */}
+          <ColorBlockReveal flow direction="right" colorClassName="bg-[#F4EFE6]" delay={0.35}>
+            <p className="max-w-[34rem] text-balance text-base sm:text-xl font-sans leading-relaxed text-muted-foreground">
+              Train with me live online, or request private training in your city.
+            </p>
+          </ColorBlockReveal>
 
-          {/* Description */}
-          <motion.p
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: slow, ease, delay: 0.08 }}
-            className="mt-6 max-w-[34rem] text-balance text-[length:var(--text-body-lg)] leading-[1.4] text-[#F6F3EC]/80"
-          >
-            Train with me live online, or request private training in your city.
-          </motion.p>
+          {/* Buttons: Reference btn-primary & btn-secondary */}
+          <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+            <Link
+              to="/apply"
+              className="btn-primary w-full sm:w-auto min-w-[15rem] inline-flex items-center justify-between"
+            >
+              <span>APPLY FOR COACHING</span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 12 12"
+                fill="none"
+                className="size-3.5 shrink-0"
+              >
+                <path d="M2.5 9.5L9.5 2.5M9.5 2.5H4M9.5 2.5V8" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+            </Link>
 
-          {/* Buttons */}
-          <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
-            <RollButtonLink text="Apply for Coaching" to="/apply" />
-            <RollAnchorLink text="Explore Training" href="#packages" />
+            <a
+              href="#packages"
+              className="btn-secondary w-full sm:w-auto min-w-[13rem] inline-flex items-center justify-between"
+            >
+              <span>EXPLORE TRAINING</span>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 12 12"
+                fill="none"
+                className="size-3.5 shrink-0"
+              >
+                <path d="M6 2.5v7M2.5 6l3.5 3.5L9.5 6" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+            </a>
           </div>
 
           {/* Bullets */}
-          <motion.div
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: slow, ease, delay: 0.2 }}
-            className="mt-10 pt-6 flex flex-wrap items-center gap-3 sm:gap-6 font-mono text-[11px] sm:text-xs text-[#F6F3EC]/70 border-t border-white/10 w-full"
-          >
-            <span>• Private 1:1 Coaching</span>
-            <span>• Live 1:1 Virtual</span>
-            <span>• In-Person & Travel</span>
-          </motion.div>
+          <div className="pt-6 flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-[11px] sm:text-xs tracking-wider text-muted-foreground border-t border-border w-full uppercase">
+            <div className="flex items-center gap-1.5">
+              <span className="text-[#D6AA58]">◆</span>
+              <span>PRIVATE 1:1</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="text-[#D6AA58]">◆</span>
+              <span>LIVE VIRTUAL</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <span className="text-[#D6AA58]">◆</span>
+              <span>IN-PERSON & TRAVEL</span>
+            </div>
+          </div>
         </div>
 
         {/* Right Column: Isolated Black Kettlebell Artwork */}
-        <div className="lg:col-span-5 relative flex items-center justify-center min-h-[340px] sm:min-h-[460px] w-full isolate">
+        <div className="lg:col-span-5 relative flex items-center justify-center min-h-[300px] sm:min-h-[440px] w-full isolate">
           <KettlebellCanvas />
         </div>
       </div>
