@@ -20,6 +20,17 @@ import {
   Building,
 } from "lucide-react";
 
+const AVAILABLE_GOAL_OPTIONS = [
+  "Lose Weight",
+  "Get Leaner & More Defined",
+  "Get Stronger",
+  "Build Muscle",
+  "Build Endurance",
+  "Improve Athletic Performance",
+  "Build Consistency",
+  "Something Else",
+];
+
 export default function ApplyPage() {
   const [searchParams] = useSearchParams();
   const form = useSiteForm();
@@ -33,16 +44,7 @@ export default function ApplyPage() {
 
   // Step 2: Goal selection & details
   const initialGoalParam = searchParams.get("goal");
-  const availableGoalOptions = [
-    "Lose Weight",
-    "Get Leaner & More Defined",
-    "Get Stronger",
-    "Build Muscle",
-    "Build Endurance",
-    "Improve Athletic Performance",
-    "Build Consistency",
-    "Something Else",
-  ];
+  const availableGoalOptions = AVAILABLE_GOAL_OPTIONS;
 
   const [selectedGoals, setSelectedGoals] = useState<string[]>(() => {
     if (initialGoalParam) {
@@ -82,8 +84,12 @@ export default function ApplyPage() {
 
     const goal = searchParams.get("goal");
     if (goal) {
-      setSelectedGoals([goal]);
-      setPrimaryGoal(goal);
+      const matchedGoal =
+        AVAILABLE_GOAL_OPTIONS.find(
+          (g) => g.toLowerCase() === goal.toLowerCase()
+        ) || goal;
+      setSelectedGoals([matchedGoal]);
+      setPrimaryGoal(matchedGoal);
     }
   }, [searchParams]);
 
@@ -302,7 +308,7 @@ export default function ApplyPage() {
             <div className="flex justify-end pt-2">
               <button
                 type="submit"
-                className="btn-primary group justify-between px-7 py-3.5"
+                className="btn-primary group w-full sm:w-auto justify-between px-6 sm:px-7 py-3.5"
               >
                 <span className="btn-label">Continue to Step 2: Tell Us Your Goals</span>
                 <svg

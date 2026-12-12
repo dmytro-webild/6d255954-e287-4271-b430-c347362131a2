@@ -215,7 +215,7 @@ export default function MyVision() {
                       setActiveGoalIndex((idx - 1 + GOALS.length) % GOALS.length);
                     }
                   }}
-                  className={`px-5 py-3 rounded-full font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] font-semibold transition-all duration-300 min-h-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
+                  className={`px-3.5 sm:px-5 py-2.5 sm:py-3 rounded-full font-mono text-[11px] sm:text-xs uppercase tracking-[var(--label-tracking)] font-semibold transition-all duration-300 min-h-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                     isSelected
                       ? "bg-[#F6F3EC] text-[#244BE8] shadow-lg scale-105"
                       : "bg-white/10 text-white hover:bg-white/20 border border-white/20"

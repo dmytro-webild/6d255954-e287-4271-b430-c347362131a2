@@ -39,8 +39,9 @@ export async function submitForm(source: Element | Record<string, string>, start
         body: JSON.stringify({ fields, _t: Date.now() - startedAt, page: window.location.pathname }),
       });
       if (res.ok) return { ok: true };
+      return { ok: false, error: `Submission failed (${res.status}). Please try again.` };
     } catch {
-      // Continue gracefully if backend is unreachable
+      return { ok: false, error: "Network error during submission. Please check your connection and retry." };
     }
   }
 
